@@ -1,54 +1,73 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>FOSSBOSS</title>
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Bangor Makerspace is a community workshop for electronics, woodworking, crafts, and innovation. A place to learn, build, and create together.">
-<meta name="keywords" content="Bangor makerspace, hackerspace, community workshop, electronics, woodworking, crafts, 3D printing, robotics">
-<meta name="author" content="Bangor Makerspace">
-<meta property="og:title" content="Bangor Makerspace">
-<meta property="og:description" content="A place for makers, hackers, and artists to build and collaborate.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bangormakerspace.org">
-<meta property="og:image" content="https://bangormakerspace.org/img/logo.png">
-<!-- End Meta -->
-<link rel="stylesheet" href="css/layo.css" type="text/css">
-<link rel="shortcut icon" href="http://www.hackmaine.org/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SketchyScore: draw sounds and play them in your browser.">
+  <title>SketchyScore | Browser Edition</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #151619; color: #eff0ee; font: 16px "DM Sans", system-ui, sans-serif; }
+    main { max-width: 1280px; margin: auto; padding: clamp(16px, 4vw, 56px); }
+    header, .bar, .brushes, .transport, .control { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header { justify-content: space-between; margin-bottom: 26px; }
+    h1 { font: 500 clamp(32px, 5vw, 60px) Georgia, serif; letter-spacing: -.055em; margin: 0; }
+    h1 i { color: #d3f58b; font-weight: 400; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .mark { font: 36px Georgia; color: #cff28a; }
+    .bar { justify-content: space-between; border-top: 1px solid #393b40; padding: 16px 0; }
+    .brushes { gap: 6px; }
+    button { font: inherit; color: inherit; background: #212327; border: 1px solid #45464b; border-radius: 7px; padding: 9px 13px; cursor: pointer; }
+    button:hover { background: #303238; }
+    button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid #d3f58b; outline-offset: 3px; }
+    button:disabled { opacity: .4; cursor: default; }
+    .brush { display: flex; align-items: center; gap: 7px; }
+    .brush b { height: 10px; width: 10px; background: var(--ink); border-radius: 50%; }
+    .brush[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
+    .editor { position: relative; border: 1px solid #41434a; border-radius: 10px; overflow: hidden; background: #1d1f24; }
+    canvas { width: 100%; height: clamp(300px, 52vh, 640px); display: block; touch-action: none; cursor: crosshair; }
+    .hint { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); color: #b2b5bb; pointer-events: none; text-align: center; background: #1d1f24; padding: 8px 14px; border-radius: 6px; }
+    .transport { margin-top: 18px; gap: 22px; }
+    .play { background: #d3f58b; color: #171d10; border-color: #d3f58b; font-weight: 650; min-width: 100px; }
+    .play:hover { background: #e4ffb2; }
+    .control { gap: 10px; }
+    .control output { font: 14px monospace; min-width: 4ch; }
+    input { accent-color: #cceca0; width: clamp(90px, 16vw, 210px); }
+    .clock { font: 15px monospace; color: #cad1c5; }
+    footer { margin-top: 18px; color: #aeb1b8; font-size: 14px; line-height: 1.6; }
+    a { color: #d3f58b; }
+    #error { color: #ffacac; }
+    @media (max-width: 560px) { .brush { padding: 9px; } .transport { gap: 12px; } .bar { gap: 10px; } .hint { width: 70%; } }
+  </style>
 </head>
 <body>
-<h1>FOSSBOSS Projects</h1>
-<br>  
-  <center class="rainbow-text">
-<a href="https://github.com/FOSSBOSS/SketchyEtch">Sketch-y-etch</a><br>
-<a href="https://github.com/FOSSBOSS/inspired">ECE471 stuff</a><br>
-<a href="https://github.com/FOSSBOSS/Esoterica">Esoteric Vector Fonts</a><br>
-<a href="https://github.com/FOSSBOSS/nyancat">NyanLib.h</a><br>
-<a href="https://github.com/FOSSBOSS/svg-library-c">C based svg library</a><br>
-<a href="https://github.com/FOSSBOSS/Ultrasonic">Ultrasonic MIDI thermin </a><br>
-<a href="https://github.com/FOSSBOSS/TestCap">TestCapacitors </a><br>
-<a href="https://github.com/FOSSBOSS/midi2function">MIDI 2 Function </a><br>
-<a href="https://github.com/FOSSBOSS/v2lzr">turn video into SVGs for your laser </a><br>
-<a href="https://github.com/FOSSBOSS/k40Mod">Fix directory bug in k40_whisperer </a><br>
-<a href="https://github.com/FOSSBOSS/bashUPIC">A Bash UPIC </a><br>
-<a href="https://github.com/FOSSBOSS/Mouse-highlight">Mouse Hightlighter for Desktop </a><br>
-<a href="https://github.com/FOSSBOSS/ascii-tools">ASCII Art tools </a><br>
-<a href="https://github.com/FOSSBOSS/instrumentIO">Fun with PYVISA Instrument IO </a><br>
-<a href="https://github.com/FOSSBOSS/SMART_NVME">A human readable NVME disk tester tool </a><br>
-<a href="https://github.com/FOSSBOSS/HDMI2C">Utilize I2C on the HDMI bus </a><br>
-<a href="https://github.com/FOSSBOSS/PLC2C">Adventures into IDEC PLC Hacking </a><br>
-<a href="https://github.com/FOSSBOSS/vnv">A GUI to help track python virtual enviornments </a><br>
-<a href="https://github.com/FOSSBOSS/notes">A GUI to really tamper with sound on Linux </a><br>
-<a href="https://github.com/FOSSBOSS/deep-music">Manipulate sounds using a Kinect </a><br>
-<a href="https://github.com/FOSSBOSS/asshat">A PLC assistant hat for Pies</a><br>
-<a href="https://github.com/FOSSBOSS/STLz">Beloved STL Files </a><br>
-<a href="https://github.com/FOSSBOSS/svgz">Helping folking with their SVGs </a><br>
-<a href="https://github.com/FOSSBOSS/img2stamps">Turn Images into stamps </a><br>
-<a href="https://github.com/FOSSBOSS/scads">Develop OpenSCAD models </a><br>
-<a href="https://github.com/FOSSBOSS/ShellGames">Fun with Shell Scrips </a><br>
-</center>
-
+<main>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">∿</span><h1>Sketchy<i>Score</i></h1></div>
+    <span class="clock" id="clock">0.0 / 8 s</span>
+  </header>
+  <div class="bar">
+    <div class="brushes" id="brushes" role="group" aria-label="Sound colors"></div>
+    <div><button id="undo" disabled>Undo</button> <button id="clear" disabled>Clear</button></div>
+  </div>
+  <div class="editor">
+    <canvas id="score" tabindex="0" aria-describedby="keys" aria-label="Pitch and time score"></canvas>
+    <span class="hint" id="hint">Draw a line to make a sound</span>
+  </div>
+  <div class="transport">
+    <button class="play" id="play">▶ Play</button>
+    <label class="control">Loop length
+      <input id="duration" type="range" min="1" max="32" step="1" value="8">
+      <output id="length">8 s</output>
+    </label>
+  </div>
+  <footer>
+    <span id="keys">Click or Tab into the score. ↑ ↓ select pitch by semitone. Hold ← or → to draw at that pitch.</span>
+    Left to right is time. Higher lines play higher pitches. Overlapping lines sound together.
+    <p>Browser edition · No hardware required · <a href="https://github.com/FOSSBOSS/UPIC">UPIC source</a></p>
+  </footer>
+  <p id="error" role="alert"></p>
+</main>
+<script defer src="score.js"></script>
 </body>
 </html>

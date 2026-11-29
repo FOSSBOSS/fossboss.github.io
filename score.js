@@ -1,6 +1,6 @@
 'use strict';
 
-// Browser-only SketchyScore. No Python bridge, PyVISA, USB, or SVG I/O.
+// Browser-only SketchyScore. No Python bridge, PyVISA or USB.
 const $ = id => document.getElementById(id);
 const canvas = $('score'), pen = canvas.getContext('2d');
 const brushes = [
@@ -10,6 +10,7 @@ const brushes = [
   {name: 'Bright FM', color: '#c29afa'}
 ];
 let active = 0, strokes = [], drawing = null, pointer = null;
+let tool = "freehand", selectedStroke = null, dragMode = null, dragStart, originalPoints, endpointIndex;
 let seconds = 8, audio, source, origin = 0;
 let w = 0, h = 0, ratio = 1;
 let cursor = [0, .5], heldArrow = null, keyStroke = null;
@@ -63,7 +64,14 @@ function render() {
     }
     pen.stroke();
   }
-  if (document.activeElement === canvas) {
+  $('delete').disabled = !selectedStroke;
+  if (selectedStroke) {
+    pen.save(); pen.strokeStyle = '#d3f58b'; pen.lineWidth = 7; pen.globalAlpha = .3;
+    pen.beginPath(); selectedStroke.points.forEach((p,i) => { const [x,y] = screenPoint(p); if(i) pen.lineTo(x,y); else pen.moveTo(x,y); }); pen.stroke(); pen.globalAlpha = 1;
+    for (const p of [selectedStroke.points[0], selectedStroke.points.at(-1)]) { const [x,y] = screenPoint(p); pen.fillStyle = '#fff'; pen.fillRect(x-5,y-5,10,10); pen.lineWidth=2; pen.strokeRect(x-5,y-5,10,10); }
+    pen.restore();
+  }
+  if (document.activeElement === canvas && tool !== 'select') {
     const x = left + dx * cursor[0], y = topY + dy * cursor[1];
     pen.strokeStyle = '#d3f58b'; pen.lineWidth = 2;
     pen.beginPath(); pen.arc(x, y, 6, 0, Math.PI * 2); pen.stroke();
@@ -89,19 +97,37 @@ function point(e) {
   return [clamp((e.clientX - r.left - left) / (w - left - right)),
           clamp((e.clientY - r.top - topY) / (h - topY - bottom))];
 }
+function screenPoint([x,y]) { return [left+x*(w-left-right), topY+y*(h-topY-bottom)]; }
+function pointDistance(a,b) { const [x,y]=screenPoint(a), [u,v]=screenPoint(b); return Math.hypot(x-u,y-v); }
+function segmentDistance(p,a,b) { const [x,y]=screenPoint(p), [u,v]=screenPoint(a), [r,t]=screenPoint(b); const dx=r-u,dy=t-v; const q=dx*dx+dy*dy ? clamp(((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy)) : 0; return Math.hypot(x-u-q*dx,y-v-q*dy); }
+function findStroke(p) { return [...strokes].reverse().find(s=>s.points.length===1 ? pointDistance(p,s.points[0])<12 : s.points.some((a,i)=>i>0 && segmentDistance(p,s.points[i-1],a)<12)) || null; }
+$('tool').onchange=e=>{ if(pointer!==null) finish({pointerId:pointer}); finishArrow(); tool=e.target.value; selectedStroke=null; canvas.style.cursor=tool==='select'?'default':'crosshair'; render(); };
 canvas.onpointerdown = e => {
   if (pointer !== null || e.button !== 0) return;
   finishArrow(); canvas.focus(); cursor = point(e);
   pointer = e.pointerId; canvas.setPointerCapture(pointer);
-  drawing = {ink: active, points: [cursor]}; strokes.push(drawing); render();
+  if(tool==='select') {
+    if(selectedStroke) for(const i of [0,selectedStroke.points.length-1]) if(pointDistance(cursor,selectedStroke.points[i])<12) { dragMode='endpoint'; endpointIndex=i; render(); return; }
+    selectedStroke=findStroke(cursor);
+    if(selectedStroke) {dragMode='move'; dragStart=cursor; originalPoints=selectedStroke.points.map(p=>[...p]);}
+  } else { selectedStroke=null; drawing={ink:active,points:tool==='line'?[cursor,cursor]:[cursor]}; strokes.push(drawing); }
+  render();
 };
 canvas.onpointermove = e => {
-  if (e.pointerId === pointer) { cursor = point(e); drawing.points.push(cursor); render(); }
+  if(e.pointerId!==pointer) return; cursor=point(e);
+  if(dragMode==='endpoint' && selectedStroke) selectedStroke.points[endpointIndex]=cursor;
+  else if(dragMode==='move' && selectedStroke) {
+    let dx=cursor[0]-dragStart[0],dy=cursor[1]-dragStart[1];
+    for(const [x,y] of originalPoints) {dx=Math.max(-x,Math.min(1-x,dx));dy=Math.max(-y,Math.min(1-y,dy));}
+    selectedStroke.points=originalPoints.map(([x,y])=>[x+dx,y+dy]);
+  } else if(drawing) {if(tool==='line') drawing.points[1]=cursor; else drawing.points.push(cursor);}
+  render();
 };
 function finish(e) {
-  if (pointer !== e.pointerId) return;
-  drawing = null; pointer = null; updateSound(); render();
+  if(pointer!==e.pointerId) return;
+  drawing=null; pointer=null; dragMode=null; originalPoints=null; updateSound(); render();
 }
+$('delete').onclick=()=>{if(!selectedStroke)return; strokes=strokes.filter(s=>s!==selectedStroke); selectedStroke=null; updateSound();render();};
 canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = finish;
 function finishArrow() {
   if (keyStroke) updateSound();
@@ -111,6 +137,7 @@ canvas.onfocus = render;
 canvas.onblur = () => { finishArrow(); render(); };
 window.addEventListener('blur', finishArrow);
 canvas.onkeydown = e => {
+  if (tool === 'select') { if(e.key==='Delete' || e.key==='Backspace') {e.preventDefault(); $('delete').click();} return; }
   if (pointer !== null || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
   e.preventDefault();
@@ -194,6 +221,7 @@ $('duration').oninput = e => {
 };
 function edit(clear) {
   finishArrow(); pointer = null; drawing = null;
+  selectedStroke = null; dragMode = null;
   if (clear) strokes = []; else strokes.pop();
   updateSound(); render();
 }

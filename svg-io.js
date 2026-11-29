@@ -1,0 +1,78 @@
+'use strict';
+const SVG_NS='http://www.w3.org/2000/svg';
+function exportSVG(){
+  const svg=document.createElementNS(SVG_NS,'svg');
+  for(const [k,v] of Object.entries({width:1000,height:600,viewBox:'0 0 1000 600','data-sketchyscore':1,'data-duration':seconds})) svg.setAttribute(k,v);
+  for(const s of strokes){
+    const e=document.createElementNS(SVG_NS,'polyline');
+    const pts=s.points.length===1?[s.points[0],s.points[0]]:s.points;
+    for(const [k,v] of Object.entries({points:pts.map(([x,y])=>`${x*1000},${y*600}`).join(' '),stroke:brushes[s.ink].color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none','data-ink':s.ink})) e.setAttribute(k,v);
+    svg.append(e);
+  }
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+  const a=document.createElement('a');a.href=url;a.download='score.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function nearestBrush(color){
+  const ctx=document.createElement('canvas').getContext('2d');
+  ctx.fillStyle='#f2f0e7';ctx.fillStyle=color;
+  const hex=ctx.fillStyle;
+  if(!/^#[0-9a-f]{6}$/i.test(hex))return 0;
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const a=rgb(hex);const distances=brushes.map(b=>rgb(b.color).reduce((sum,v,i)=>sum+(v-a[i])**2,0));
+  return distances.indexOf(Math.min(...distances));
+}
+function importSVG(text){
+  const doc=new DOMParser().parseFromString(text,'image/svg+xml'), root=doc.documentElement;
+  if(doc.querySelector('parsererror')||root.localName!=='svg')throw Error('Invalid SVG');
+  const box=root.getAttribute('viewBox');
+  const [vx,vy,vw,vh]=box?box.trim().split(/[\s,]+/).map(Number):[0,0,parseFloat(root.getAttribute('width'))||1000,parseFloat(root.getAttribute('height'))||600];
+  if(![vx,vy,vw,vh].every(Number.isFinite)||vw<=0||vh<=0)throw Error('Invalid SVG dimensions');
+  const temp=document.createElementNS(SVG_NS,'svg');
+  temp.setAttribute('width',vw);temp.setAttribute('height',vh);temp.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);
+  temp.style.cssText='position:fixed;left:-100000px;top:0;visibility:hidden;pointer-events:none';
+  const entries=[], tags=new Set(['line','polyline','polygon','path','rect','circle','ellipse']);
+  const attrs='x y x1 y1 x2 y2 width height rx ry cx cy r points d transform'.split(' ');
+  function copy(source,parent,inherit){
+    const tag=source.localName, style=source.style;
+    if(style?.display==='none'||source.getAttribute('display')==='none')return;
+    const colors={stroke:style?.stroke||source.getAttribute('stroke')||inherit.stroke,fill:style?.fill||source.getAttribute('fill')||inherit.fill};
+    if(tag!=='g'&&!tags.has(tag))return;
+    const e=document.createElementNS(SVG_NS,tag);
+    for(const k of tag==='g'?['transform']:attrs)if(source.hasAttribute(k))e.setAttribute(k,source.getAttribute(k));
+    parent.append(e);
+    if(tag==='g')for(const child of source.children)copy(child,e,colors);
+    else entries.push({source,e,colors});
+  }
+  for(const child of root.children)copy(child,temp,{stroke:root.style?.stroke||root.getAttribute('stroke')||'none',fill:root.style?.fill||root.getAttribute('fill')||'black'});
+  const imported=[];document.body.append(temp);
+  try{
+    const inverse=temp.getCTM().inverse();
+    for(const {source,e,colors} of entries){
+      const color=colors.stroke!=='none'?colors.stroke:colors.fill;if(color==='none')continue;
+      let ink=source.hasAttribute('data-ink')?Number(source.getAttribute('data-ink')):-1;
+      if(!Number.isInteger(ink)||ink<0||ink>=brushes.length)ink=nearestBrush(color);
+      const matrix=inverse.multiply(e.getCTM());
+      const norm=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(matrix);return [clamp((p.x-vx)/vw),clamp((p.y-vy)/vh)];};
+      const points=[];
+      if(e.localName==='line')points.push(norm(e.x1.baseVal.value,e.y1.baseVal.value),norm(e.x2.baseVal.value,e.y2.baseVal.value));
+      else if(e.localName==='polyline'||e.localName==='polygon'){
+        for(let i=0;i<e.points.numberOfItems;i++){const p=e.points.getItem(i);points.push(norm(p.x,p.y));}
+        if(e.localName==='polygon'&&points.length)points.push([...points[0]]);
+      }else{
+        const len=e.getTotalLength();if(!Number.isFinite(len))continue;
+        const n=Math.min(2000,Math.max(16,Math.ceil(len/Math.max(vw,vh)*1000)));
+        for(let i=0;i<=n;i++){const p=e.getPointAtLength(len*i/n);points.push(norm(p.x,p.y));}
+      }
+      if(points.length&&points.every(p=>p.every(Number.isFinite)))imported.push({ink,points});
+    }
+  }finally{temp.remove();}
+  if(!imported.length)throw Error('No supported SVG geometry found');
+  finishArrow();if(pointer!==null)finish({pointerId:pointer});
+  const phaseBefore=phase();selectedStroke=null;drawing=null;strokes=imported;
+  const duration=Number(root.getAttribute('data-duration'));
+  if(Number.isInteger(duration)&&duration>=1&&duration<=32){seconds=duration;$('duration').value=duration;$('length').value=duration+' s';}
+  if(source)start(phaseBefore);render();
+}
+$('exportSVG').onclick=exportSVG;
+$('importSVG').onclick=()=>$('svgFile').click();
+$('svgFile').onchange=async e=>{const file=e.target.files[0];try{if(file){$('error').textContent='';importSVG(await file.text());}}catch(err){$('error').textContent='SVG import failed: '+err.message;}finally{e.target.value='';}};

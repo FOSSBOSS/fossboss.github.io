@@ -33,6 +33,7 @@
     .control { gap: 10px; }
     .control output { font: 14px monospace; min-width: 4ch; }
     input { accent-color: #cceca0; width: clamp(90px, 16vw, 210px); }
+    select { font: inherit; background: #212327; color: inherit; border: 1px solid #45464b; padding: 8px; border-radius: 6px; }
     .clock { font: 15px monospace; color: #cad1c5; }
     footer { margin-top: 18px; color: #aeb1b8; font-size: 14px; line-height: 1.6; }
     a { color: #d3f58b; }
@@ -50,6 +51,10 @@
     <div class="brushes" id="brushes" role="group" aria-label="Sound colors"></div>
     <div><button id="undo" disabled>Undo</button> <button id="clear" disabled>Clear</button></div>
   </div>
+  <div class="bar"><div class="control">
+    <label for="tool">Drawing tool</label><select id="tool"><option value="freehand">Freehand</option><option value="line">Line</option><option value="select">Select / Edit</option></select>
+    <button id="delete" disabled>Delete selected</button><button id="exportSVG">Export SVG</button><button id="importSVG">Import SVG</button><input id="svgFile" type="file" accept=".svg,image/svg+xml" hidden>
+  </div></div>
   <div class="editor">
     <canvas id="score" tabindex="0" aria-describedby="keys" aria-label="Pitch and time score"></canvas>
     <span class="hint" id="hint">Draw a line to make a sound</span>
@@ -69,5 +74,6 @@
   <p id="error" role="alert"></p>
 </main>
 <script defer src="score.js"></script>
+<script defer src="svg-io.js"></script>
 </body>
 </html>

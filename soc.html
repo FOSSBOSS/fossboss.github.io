@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Screenshot Share Demo</title>
+  <!-- Load html2canvas from CDN -->
+  <script src="https://cloudflare.com"></script>
+  <style>
+    #capture-area {
+      padding: 20px;
+      border: 2px solid #333;
+      background: #f9f9f9;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- The content you want to screenshot (or use document.body for the whole page) -->
+  <div id="capture-area">
+    <h2>Live Page Content</h2>
+    <p>Any dynamic state, user input, or chart here will be captured.</p>
+  </div>
+
+  <button id="shareScreenshotBtn">Share Screenshot</button>
+
+  <script>
+    document.getElementById('shareScreenshotBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('shareScreenshotBtn');
+      btn.textContent = 'Capturing...';
+
+      try {
+        // 1. Capture the target element (use document.body for the full page)
+        const targetElement = document.getElementById('capture-area');
+        const canvas = await html2canvas(targetElement, {
+          useCORS: true // Helps render external images if they allow CORS
+        });
+
+        // 2. Convert the canvas into a Blob, then a File object
+        canvas.toBlob(async (blob) => {
+          const file = new File([blob], 'page-screenshot.png', { type: 'image/png' });
+
+          // 3. Check if the browser supports sharing files natively
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: document.title,
+              text: 'Check out this snapshot!',
+              files: [file]
+            });
+          } else {
+            // 4. Fallback for unsupported desktop browsers: download the image
+            const link = document.createElement('a');
+            link.download = 'page-screenshot.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            alert('Direct social sharing is not supported on this browser. Screenshot downloaded instead!');
+          }
+          btn.textContent = 'Share Screenshot';
+        }, 'image/png');
+
+      } catch (err) {
+        console.error('Screenshot failed:', err);
+        btn.textContent = 'Share Screenshot';
+      }
+    });
+  </script>
+</body>
+</html>
+

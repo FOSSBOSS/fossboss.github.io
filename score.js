@@ -9,13 +9,14 @@ const brushes = [
   {name: 'Vibrato', color: '#9ce7a5'},
   {name: 'Bright FM', color: '#c29afa'}
 ];
+const MaxFRQ = 10000;
 let active = 0, strokes = [], drawing = null, pointer = null;
 let tool = "freehand", selectedStroke = null, dragMode = null, dragStart, originalPoints, endpointIndex;
 let seconds = 8, audio, source, origin = 0;
 let w = 0, h = 0, ratio = 1;
 let cursor = [0, .5], heldArrow = null, keyStroke = null;
 const left = 52, topY = 13, right = 15, bottom = 30;
-const freq = y => 2600 * Math.pow(2, -4 * y);
+const freq = y => MaxFRQ * Math.pow(2, -4 * y);
 const clamp = n => Math.max(0, Math.min(1, n));
 
 function pick(i) {

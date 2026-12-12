@@ -8,6 +8,7 @@ function settings() {
 }
 
 function labels() {
+    $('base').disabled = !$('includeBase').checked;
     for (const [k, v] of Object.entries(settings()))
         $(k + 'Out').textContent = v + (['size', 'pixel', 'height', 'base'].includes(k) ? ' mm' : k === 'contrast' ? '%' : '');
 }
@@ -16,6 +17,7 @@ function reset() {
     for (const [k, v] of Object.entries(defaults))
         $(k).value = v;
     $('invert').checked = $('mirror').checked = false;
+    $('includeBase').checked = true;
     schedule();
 }
 
@@ -131,7 +133,7 @@ function maskFromImage(s) {
         d[4 * i + 3] = 255;
     }
     ctx.putImageData(im, 0, 0);
-    return { mask, nx, ny, w, h, fixes, base: s.base, height: s.height };
+    return { mask, nx, ny, w, h, fixes, base: $('includeBase').checked ? s.base : 0, includeBase: $('includeBase').checked, height: s.height };
 }
 
 function geometry(m) {
@@ -157,11 +159,17 @@ function geometry(m) {
     for (let y = 0; y < ny; y++)
         for (let x = 0; x < nx; x++) {
             const high = get(x, y), z = 1 + high;
+            if (!m.includeBase && !high)
+                continue;
             quad(v(x, y, z), v(x + 1, y, z), v(x + 1, y + 1, z), v(x, y + 1, z));
             quad(v(x, y, 0), v(x, y + 1, 0), v(x + 1, y + 1, 0), v(x + 1, y, 0));
             for (const [xx, yy, ax, ay, bx, by] of [[x, y - 1, x, y, x + 1, y], [x + 1, y, x + 1, y, x + 1, y + 1], [x, y + 1, x + 1, y + 1, x, y + 1], [x - 1, y, x, y + 1, x, y]]) {
                 const n = get(xx, yy);
-                if (n === -1) {
+                if (!m.includeBase) {
+                    if (n !== 1)
+                        wall(ax, ay, bx, by, 0, 2);
+                }
+                else if (n === -1) {
                     wall(ax, ay, bx, by, 0, 1);
                     if (high)
                         wall(ax, ay, bx, by, 1, 2);
@@ -179,7 +187,11 @@ function update() {
         model = { ...m, ...geometry(m) };
         $('metrics').textContent = `${m.w.toFixed(2)} × ${m.h.toFixed(2)} × ${(m.base + m.height).toFixed(2)} mm · ${m.nx} × ${m.ny} cells · ${Math.round(model.faces.length / 3).toLocaleString()} triangles · actual pixel ${(m.w / m.nx).toFixed(3)} × ${(m.h / m.ny).toFixed(3)} mm`;
         uploadMesh();
-        $('export').disabled = false;
+        $('export').disabled = model.faces.length === 0;
+        if (!model.faces.length) {
+            status('No foreground geometry to export.');
+            return;
+        }
         status('Ready.' + (m.fixes ? ` ${m.fixes} diagonal contacts reinforced by one pixel.` : '') + (m.nx * m.ny >= 440000 ? ' Resolution capped for browser performance.' : ''));
     }
     catch (e) {
@@ -211,7 +223,7 @@ function stl(m) {
 }
 
 function scad(m) {
-    const { vertices: v, faces: f } = m, parts = ['// img2stamps: millimeters\n// Single solid; same geometry as STL.\npolyhedron(points=[\n'];
+    const { vertices: v, faces: f } = m, parts = ['// img2stamps: millimeters\n// Same geometry as STL; may contain multiple solids.\npolyhedron(points=[\n'];
     for (let i = 0; i < v.length; i += 3)
         parts.push(`[${v[i].toFixed(6)},${v[i + 1].toFixed(6)},${v[i + 2].toFixed(6)}]${i + 3 < v.length ? ',' : ''}\n`);
     parts.push('], faces=[\n');
@@ -338,7 +350,7 @@ function uploadMesh() {
         for (let j = 0; j < 3; j++) {
             arr.set(v.slice(f[i + j] * 3, f[i + j] * 3 + 3), (i + j) * 7);
             arr.set(n, (i + j) * 7 + 3);
-            arr[(i + j) * 7 + 6] = Math.max(a[2], b[2], c[2]) <= model.base ? 1 : 0;
+            arr[(i + j) * 7 + 6] = model.includeBase && Math.max(a[2], b[2], c[2]) <= model.base ? 1 : 0;
         }
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -393,7 +405,7 @@ function drawSoftware() {
         if (cross >= 0)
             continue;
         const n = normal(v.slice(f[i] * 3, f[i] * 3 + 3), v.slice(f[i + 1] * 3, f[i + 1] * 3 + 3), v.slice(f[i + 2] * 3, f[i + 2] * 3 + 3)), r = sy * n[0] + cy * n[1], light = .35 + .65 * Math.max(0, (-.4 * (cy * n[0] - sy * n[1]) + .6 * (cp * r + sp * n[2]) + (-sp * r + cp * n[2])) / 1.233);
-        polys.push([a, b, c, (a[2] + b[2] + c[2]) / 3, light, Math.max(v[f[i] * 3 + 2], v[f[i + 1] * 3 + 2], v[f[i + 2] * 3 + 2]) <= m.base]);
+        polys.push([a, b, c, (a[2] + b[2] + c[2]) / 3, light, m.includeBase && Math.max(v[f[i] * 3 + 2], v[f[i + 1] * 3 + 2], v[f[i + 2] * 3 + 2]) <= m.base]);
     }
     polys.sort((a, b) => a[3] - b[3]);
     ctx.fillStyle = '#182027';
@@ -436,7 +448,7 @@ $('viewReset').onclick = () => {
     zoom = 1;
     draw();
 };
-for (const k of [...Object.keys(defaults), 'invert', 'mirror'])
+for (const k of [...Object.keys(defaults), 'invert', 'mirror', 'includeBase'])
     $(k).addEventListener('input', schedule);
 $('reset').onclick = reset;
 $('example').onclick = example;

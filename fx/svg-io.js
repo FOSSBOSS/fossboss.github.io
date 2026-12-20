@@ -2,23 +2,34 @@
 const SVG_NS='http://www.w3.org/2000/svg';
 function exportSVG(){
   const svg=document.createElementNS(SVG_NS,'svg');
-  for(const [k,v] of Object.entries({width:1000,height:600,viewBox:'0 0 1000 600','data-sketchyscore':1,'data-duration':seconds})) svg.setAttribute(k,v);
+  for(const [k,v] of Object.entries({width:1000,height:600,viewBox:'0 0 1000 600','data-sketchyscore':1,'data-duration':seconds,'data-min-hz':freq(1),'data-max-hz':freq(0)})) svg.setAttribute(k,v);
   for(const s of strokes){
     const e=document.createElementNS(SVG_NS,'polyline');
     const pts=s.points.length===1?[s.points[0],s.points[0]]:s.points;
-    for(const [k,v] of Object.entries({points:pts.map(([x,y])=>`${x*1000},${y*600}`).join(' '),stroke:brushes[s.ink].color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none','data-ink':s.ink})) e.setAttribute(k,v);
+    for(const [k,v] of Object.entries({points:pts.map(([x,y])=>`${x*1000},${y*600}`).join(' '),stroke:brushes[s.ink].color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'})) e.setAttribute(k,v);
     svg.append(e);
   }
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
   const a=document.createElement('a');a.href=url;a.download='score.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function nearestBrush(color){
-  const ctx=document.createElement('canvas').getContext('2d');
-  ctx.fillStyle='#f2f0e7';ctx.fillStyle=color;
-  const hex=ctx.fillStyle;
-  if(!/^#[0-9a-f]{6}$/i.test(hex))return 0;
-  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-  const a=rgb(hex);const distances=brushes.map(b=>rgb(b.color).reduce((sum,v,i)=>sum+(v-a[i])**2,0));
+const brushPixel = document.createElement('canvas');
+brushPixel.width = brushPixel.height = 1;
+const brushContext = brushPixel.getContext('2d', {willReadFrequently:true});
+function nearestBrush(color) {
+  // Let the browser parse hex, named colors and RGB(A) from SVG editors.
+  brushContext.fillStyle = brushes[0].color;
+  brushContext.fillStyle = color;
+  brushContext.clearRect(0, 0, 1, 1);
+  brushContext.fillRect(0, 0, 1, 1);
+  const rgb = brushContext.getImageData(0, 0, 1, 1).data;
+  const distances = brushes.map(({color}) => {
+    let sum = 0;
+    for (let i = 0; i < 3; i++) {
+      const channel = parseInt(color.slice(1 + 2*i, 3 + 2*i), 16);
+      sum += (rgb[i] - channel) ** 2;
+    }
+    return sum;
+  });
   return distances.indexOf(Math.min(...distances));
 }
 function importSVG(text){
@@ -49,8 +60,8 @@ function importSVG(text){
     const inverse=temp.getCTM().inverse();
     for(const {source,e,colors} of entries){
       const color=colors.stroke!=='none'?colors.stroke:colors.fill;if(color==='none')continue;
-      let ink=source.hasAttribute('data-ink')?Number(source.getAttribute('data-ink')):-1;
-      if(!Number.isInteger(ink)||ink<0||ink>=brushes.length)ink=nearestBrush(color);
+      // An editor may change the stroke while leaving legacy data-ink untouched.
+      const ink = nearestBrush(color);
       const matrix=inverse.multiply(e.getCTM());
       const norm=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(matrix);return [clamp((p.x-vx)/vw),clamp((p.y-vy)/vh)];};
       const points=[];
@@ -69,6 +80,12 @@ function importSVG(text){
   if(!imported.length)throw Error('No supported SVG geometry found');
   finishArrow();if(pointer!==null)finish({pointerId:pointer});
   const phaseBefore=phase();selectedStroke=null;drawing=null;strokes=imported;
+  // Fixed-range scores always use the active frequency mapping.
+  if (typeof validRange === 'function' && typeof setRange === 'function') {
+    const lo = Number(root.getAttribute('data-min-hz')), hi = Number(root.getAttribute('data-max-hz'));
+    if (validRange(lo, hi)) setRange(lo, hi);
+    else if (!root.hasAttribute('data-min-hz') && !root.hasAttribute('data-max-hz') && root.hasAttribute('data-sketchyscore')) setRange(625, 10000);
+  }
   const duration=Number(root.getAttribute('data-duration'));
   if(Number.isInteger(duration)&&duration>=1&&duration<=32){seconds=duration;$('duration').value=duration;$('length').value=duration+' s';}
   if(source)start(phaseBefore);render();
@@ -76,3 +93,73 @@ function importSVG(text){
 $('exportSVG').onclick=exportSVG;
 $('importSVG').onclick=()=>$('svgFile').click();
 $('svgFile').onchange=async e=>{const file=e.target.files[0];try{if(file){$('error').textContent='';importSVG(await file.text());}}catch(err){$('error').textContent='SVG import failed: '+err.message;}finally{e.target.value='';}};
+
+// Shared scores: ?happy_birthday.svg or ?song=songs/example.svg&play&loop=32
+async function playLinkedScore() {
+  if (source) return;
+  try {
+    audio ??= new AudioContext();
+    // A blocked resume() may stay pending indefinitely. Let a real click
+    // resume suspended contexts through the normal Play handler.
+    if (audio.state !== 'running') await new Promise(resolve => setTimeout(resolve, 200));
+    if (source) return;
+    if (audio.state === 'running') {
+      $('play').click();
+      return;
+    }
+  } catch { /* The regular Play handler reports audio errors on retry. */ }
+  const prompt = document.createElement('button');
+  prompt.type = 'button';
+  prompt.className = 'play';
+  prompt.textContent = '▶ Click to play';
+  prompt.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap';
+  const dismiss = () => {
+    prompt.remove();
+    $('play').removeEventListener('click', dismiss);
+    document.removeEventListener('pointerdown', outside, true);
+  };
+  function outside(event) { if (!prompt.contains(event.target)) dismiss(); }
+  prompt.onclick = () => { dismiss(); $('play').click(); };
+  $('play').addEventListener('click', dismiss);
+  document.addEventListener('pointerdown', outside, true);
+  $('score').parentElement.append(prompt);
+}
+
+async function loadLinkedScore() {
+  const params = new URLSearchParams(location.search);
+  const bare = [...params].find(([key, value]) => !value && /\.svg$/i.test(key));
+  const path = params.get('song') ?? bare?.[0];
+  if (path === undefined) return;
+  const pending = new AbortController();
+  // Never replace an edit or manual file selection while waiting for the network.
+  const cancel = () => pending.abort();
+  const events = ['pointerdown', 'keydown', 'change'];
+  try {
+    if (!/^https?:$/.test(location.protocol)) throw Error('Open this link over HTTP or HTTPS.');
+    if (!/\.svg$/i.test(path) || /[\\:?#\x00-\x1f]/.test(path) ||
+        path.split('/').some(part => !part || part === '.' || part === '..'))
+      throw Error('Use a relative SVG path, for example songs/example.svg.');
+    const url = new URL(path.split('/').map(encodeURIComponent).join('/'), location.href);
+    const loop = params.get('loop');
+    if (loop !== null && !/^(?:[1-9]|[12]\d|3[0-2])$/.test(loop))
+      throw Error('Loop length must be 1–32 seconds.');
+    for (const event of events) document.addEventListener(event, cancel, true);
+    const response = await fetch(url, {mode:'same-origin', redirect:'error', signal:pending.signal});
+    if (!response.ok) throw Error(path + ' (HTTP ' + response.status + ')');
+    const svg = await response.text();
+    if (pending.signal.aborted) return;
+    importSVG(svg);
+    if (loop !== null) {
+      $('duration').value = loop;
+      $('duration').dispatchEvent(new Event('input'));
+    }
+    if (params.has('play') && !/^(0|false|off)$/i.test(params.get('play'))) {
+      void playLinkedScore();
+    }
+  } catch (error) {
+    if (!pending.signal.aborted) $('error').textContent = 'Could not load linked score. ' + error.message;
+  } finally {
+    for (const event of events) document.removeEventListener(event, cancel, true);
+  }
+}
+loadLinkedScore();

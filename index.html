@@ -14,7 +14,13 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #151619; color: #eff0ee; font: 16px "DM Sans", system-ui, sans-serif; }
-    main { max-width: 1280px; margin: auto; padding: clamp(16px, 4vw, 56px); }
+    main {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: clamp(12px, 3vh, 50px) clamp(12px, 5vw, 50px);
+    }
     header, .bar, .brushes, .transport, .control { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     header { justify-content: space-between; margin-bottom: 26px; }
     h1 { font: 500 clamp(32px, 5vw, 60px) Georgia, serif; letter-spacing: -.055em; margin: 0; }

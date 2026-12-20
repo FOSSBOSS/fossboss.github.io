@@ -2,7 +2,7 @@
 const SVG_NS='http://www.w3.org/2000/svg';
 function exportSVG(){
   const svg=document.createElementNS(SVG_NS,'svg');
-  for(const [k,v] of Object.entries({width:1000,height:600,viewBox:'0 0 1000 600','data-sketchyscore':1,'data-duration':seconds})) svg.setAttribute(k,v);
+  for(const [k,v] of Object.entries({width:1000,height:600,viewBox:'0 0 1000 600','data-sketchyscore':1,'data-duration':seconds,'data-min-hz':lowHz,'data-max-hz':highHz})) svg.setAttribute(k,v);
   for(const s of strokes){
     const e=document.createElementNS(SVG_NS,'polyline');
     const pts=s.points.length===1?[s.points[0],s.points[0]]:s.points;
@@ -69,6 +69,9 @@ function importSVG(text){
   if(!imported.length)throw Error('No supported SVG geometry found');
   finishArrow();if(pointer!==null)finish({pointerId:pointer});
   const phaseBefore=phase();selectedStroke=null;drawing=null;strokes=imported;
+  const lo = Number(root.getAttribute('data-min-hz')), hi = Number(root.getAttribute('data-max-hz'));
+  if (validRange(lo, hi)) setRange(lo, hi);
+  else if (root.hasAttribute('data-sketchyscore')) setRange(625, 10000);
   const duration=Number(root.getAttribute('data-duration'));
   if(Number.isInteger(duration)&&duration>=1&&duration<=32){seconds=duration;$('duration').value=duration;$('length').value=duration+' s';}
   if(source)start(phaseBefore);render();

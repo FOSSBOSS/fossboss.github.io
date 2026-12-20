@@ -10,13 +10,14 @@ const brushes = [
   {name: 'Bright FM', color: '#c29afa'}
 ];
 const MaxFRQ = 10000;
+const octaves = -8;
 let active = 0, strokes = [], drawing = null, pointer = null;
 let tool = "freehand", selectedStroke = null, dragMode = null, dragStart, originalPoints, endpointIndex;
 let seconds = 8, audio, source, origin = 0;
 let w = 0, h = 0, ratio = 1;
 let cursor = [0, .5], heldArrow = null, keyStroke = null;
 const left = 52, topY = 13, right = 15, bottom = 30;
-const freq = y => MaxFRQ * Math.pow(2, -4 * y);
+const freq = y => MaxFRQ * Math.pow(2, octaves * y);
 const clamp = n => Math.max(0, Math.min(1, n));
 
 function pick(i) {
@@ -144,7 +145,7 @@ canvas.onkeydown = e => {
   e.preventDefault();
   const [x, y] = cursor;
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-    finishArrow(); cursor = [x, clamp(y + (e.key === 'ArrowUp' ? -1 : 1) / 48)];
+    finishArrow(); cursor = [x, clamp(y + (e.key === 'ArrowUp' ? -1 : 1) / (12 * Math.abs(octaves)))];
   } else {
     if (heldArrow !== e.key) finishArrow();
     const nextX = clamp(x + (e.key === 'ArrowRight' ? 1 : -1) / 64);

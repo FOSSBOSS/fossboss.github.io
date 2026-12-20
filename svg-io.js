@@ -6,19 +6,30 @@ function exportSVG(){
   for(const s of strokes){
     const e=document.createElementNS(SVG_NS,'polyline');
     const pts=s.points.length===1?[s.points[0],s.points[0]]:s.points;
-    for(const [k,v] of Object.entries({points:pts.map(([x,y])=>`${x*1000},${y*600}`).join(' '),stroke:brushes[s.ink].color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none','data-ink':s.ink})) e.setAttribute(k,v);
+    for(const [k,v] of Object.entries({points:pts.map(([x,y])=>`${x*1000},${y*600}`).join(' '),stroke:brushes[s.ink].color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'})) e.setAttribute(k,v);
     svg.append(e);
   }
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
   const a=document.createElement('a');a.href=url;a.download='score.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function nearestBrush(color){
-  const ctx=document.createElement('canvas').getContext('2d');
-  ctx.fillStyle='#f2f0e7';ctx.fillStyle=color;
-  const hex=ctx.fillStyle;
-  if(!/^#[0-9a-f]{6}$/i.test(hex))return 0;
-  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-  const a=rgb(hex);const distances=brushes.map(b=>rgb(b.color).reduce((sum,v,i)=>sum+(v-a[i])**2,0));
+const brushPixel = document.createElement('canvas');
+brushPixel.width = brushPixel.height = 1;
+const brushContext = brushPixel.getContext('2d', {willReadFrequently:true});
+function nearestBrush(color) {
+  // Let the browser parse hex, named colors and RGB(A) from SVG editors.
+  brushContext.fillStyle = brushes[0].color;
+  brushContext.fillStyle = color;
+  brushContext.clearRect(0, 0, 1, 1);
+  brushContext.fillRect(0, 0, 1, 1);
+  const rgb = brushContext.getImageData(0, 0, 1, 1).data;
+  const distances = brushes.map(({color}) => {
+    let sum = 0;
+    for (let i = 0; i < 3; i++) {
+      const channel = parseInt(color.slice(1 + 2*i, 3 + 2*i), 16);
+      sum += (rgb[i] - channel) ** 2;
+    }
+    return sum;
+  });
   return distances.indexOf(Math.min(...distances));
 }
 function importSVG(text){
@@ -49,8 +60,8 @@ function importSVG(text){
     const inverse=temp.getCTM().inverse();
     for(const {source,e,colors} of entries){
       const color=colors.stroke!=='none'?colors.stroke:colors.fill;if(color==='none')continue;
-      let ink=source.hasAttribute('data-ink')?Number(source.getAttribute('data-ink')):-1;
-      if(!Number.isInteger(ink)||ink<0||ink>=brushes.length)ink=nearestBrush(color);
+      // An editor may change the stroke while leaving legacy data-ink untouched.
+      const ink = nearestBrush(color);
       const matrix=inverse.multiply(e.getCTM());
       const norm=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(matrix);return [clamp((p.x-vx)/vw),clamp((p.y-vy)/vh)];};
       const points=[];

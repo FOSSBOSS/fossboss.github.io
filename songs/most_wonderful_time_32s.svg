@@ -1,0 +1,4041 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1000"
+   height="600"
+   viewBox="0 0 1000 600"
+   data-sketchyscore="1"
+   data-duration="32"
+   data-min-hz="39.0625"
+   data-max-hz="10000"
+   version="1.1"
+   id="svg1144"
+   sodipodi:docname="most_wonderful_time_32s.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1148" />
+  <sodipodi:namedview
+     id="namedview1146"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="2.644"
+     inkscape:cx="806.35401"
+     inkscape:cy="377.83661"
+     inkscape:window-width="2412"
+     inkscape:window-height="1940"
+     inkscape:window-x="1414"
+     inkscape:window-y="39"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg1144" />
+  <title
+     id="title2">The Most Wonderful Time of the Year — 32-second MIDI excerpt</title>
+  <desc
+     id="desc4">Converted from user-supplied AUD_101760.mid, 3.495 to 35.495 seconds. Pitched notes only; no percussion. Original tempo and pitch retained.</desc>
+  <polyline
+     points="0.00000,481.72645 27.22996,481.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline6" />
+  <polyline
+     points="0.00000,319.22645 27.26789,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline8" />
+  <polyline
+     points="0.00000,337.97645 27.26789,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline10" />
+  <polyline
+     points="0.00000,350.47645 27.26789,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline12" />
+  <polyline
+     points="0.00000,362.97645 27.26789,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline14" />
+  <polyline
+     points="0.00000,381.72645 27.26789,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline16" />
+  <polyline
+     points="0.00000,287.97645 30.75696,287.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline18" />
+  <polyline
+     points="0.00000,412.97645 46.98875,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline20" />
+  <polyline
+     points="0.00000,381.72645 47.61451,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline22" />
+  <polyline
+     points="0.00000,362.97645 48.99876,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline24" />
+  <polyline
+     points="27.30581,500.47645 53.41700,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline26" />
+  <polyline
+     points="27.30581,331.72645 54.57370,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline28" />
+  <polyline
+     points="27.30581,350.47645 54.57370,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline30" />
+  <polyline
+     points="27.30581,362.97645 54.57370,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline32" />
+  <polyline
+     points="27.30581,381.72645 54.57370,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline34" />
+  <polyline
+     points="27.30581,425.47645 54.57370,425.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline36" />
+  <polyline
+     points="33.63924,269.22645 36.55945,269.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline38" />
+  <polyline
+     points="34.92869,262.97645 37.73512,262.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline40" />
+  <polyline
+     points="36.80596,256.72645 42.00165,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline42" />
+  <polyline
+     points="43.67034,287.97645 47.19734,287.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline44" />
+  <polyline
+     points="44.77016,281.72645 48.14546,281.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline46" />
+  <polyline
+     points="47.48177,275.47645 53.70143,275.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline48" />
+  <polyline
+     points="54.61163,406.72645 78.88346,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline50" />
+  <polyline
+     points="54.61163,362.97645 79.83158,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline52" />
+  <polyline
+     points="54.61163,544.22645 80.70385,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline54" />
+  <polyline
+     points="54.61163,331.72645 81.87951,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline56" />
+  <polyline
+     points="54.61163,350.47645 81.87951,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline58" />
+  <polyline
+     points="54.61163,375.47645 81.87951,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline60" />
+  <polyline
+     points="54.61163,406.72645 81.87951,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline62" />
+  <polyline
+     points="54.61163,469.22645 81.87951,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline64" />
+  <polyline
+     points="54.61163,287.97645 88.87663,287.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline66" />
+  <polyline
+     points="54.61163,375.47645 101.73311,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline68" />
+  <polyline
+     points="81.91744,512.97645 89.88163,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline70" />
+  <polyline
+     points="81.91744,362.97645 96.36676,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline72" />
+  <polyline
+     points="81.91744,412.97645 105.58247,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline74" />
+  <polyline
+     points="81.91744,337.97645 109.18533,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline76" />
+  <polyline
+     points="81.91744,362.97645 109.18533,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline78" />
+  <polyline
+     points="81.91744,375.47645 109.18533,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline80" />
+  <polyline
+     points="81.91744,412.97645 109.18533,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline82" />
+  <polyline
+     points="81.91744,437.97645 109.18533,437.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline84" />
+  <polyline
+     points="91.01937,231.72645 93.33278,231.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline86" />
+  <polyline
+     points="91.01937,231.72645 98.60432,231.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline88" />
+  <polyline
+     points="91.01937,500.47645 98.83187,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline90" />
+  <polyline
+     points="91.01937,231.72645 99.55244,231.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline92" />
+  <polyline
+     points="91.01937,306.72645 99.55244,306.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline94" />
+  <polyline
+     points="100.12131,225.47645 102.58642,225.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline96" />
+  <polyline
+     points="100.12131,350.47645 107.08050,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline98" />
+  <polyline
+     points="100.12131,487.97645 108.54060,487.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline100" />
+  <polyline
+     points="100.12131,225.47645 108.65438,225.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline102" />
+  <polyline
+     points="100.12131,225.47645 108.88193,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline104" />
+  <polyline
+     points="100.12131,300.47645 108.88193,300.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline106" />
+  <polyline
+     points="109.22325,381.72645 110.39892,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline108" />
+  <polyline
+     points="109.22325,212.97645 111.89694,212.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline110" />
+  <polyline
+     points="109.22325,481.72645 133.15376,481.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline112" />
+  <polyline
+     points="109.22325,481.72645 136.45321,481.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline114" />
+  <polyline
+     points="109.22325,212.97645 136.49114,212.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline116" />
+  <polyline
+     points="109.22325,287.97645 136.49114,287.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline118" />
+  <polyline
+     points="109.22325,319.22645 136.49114,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline120" />
+  <polyline
+     points="109.22325,337.97645 136.49114,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline122" />
+  <polyline
+     points="109.22325,350.47645 136.49114,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline124" />
+  <polyline
+     points="109.22325,362.97645 136.49114,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline126" />
+  <polyline
+     points="109.22325,381.72645 136.49114,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline128" />
+  <polyline
+     points="109.22325,412.97645 136.49114,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline130" />
+  <polyline
+     points="109.22325,212.97645 145.00524,212.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline132" />
+  <polyline
+     points="109.22325,412.97645 150.90254,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline134" />
+  <polyline
+     points="109.22325,362.97645 151.88858,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline136" />
+  <polyline
+     points="118.32519,381.72645 150.29574,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline138" />
+  <polyline
+     points="136.52906,500.47645 162.64025,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline140" />
+  <polyline
+     points="136.52906,231.72645 163.79695,231.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline142" />
+  <polyline
+     points="136.52906,256.72645 163.79695,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline144" />
+  <polyline
+     points="136.52906,331.72645 163.79695,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline146" />
+  <polyline
+     points="136.52906,350.47645 163.79695,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline148" />
+  <polyline
+     points="136.52906,362.97645 163.79695,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline150" />
+  <polyline
+     points="136.52906,381.72645 163.79695,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline152" />
+  <polyline
+     points="136.52906,406.72645 163.79695,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline154" />
+  <polyline
+     points="136.52906,425.47645 163.79695,425.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline156" />
+  <polyline
+     points="145.63100,181.72645 147.88752,181.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline158" />
+  <polyline
+     points="145.63100,181.72645 154.03133,181.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline160" />
+  <polyline
+     points="154.73294,212.97645 157.48248,212.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline162" />
+  <polyline
+     points="154.73294,212.97645 163.39874,212.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline164" />
+  <polyline
+     points="163.83487,450.47645 164.97262,450.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline166" />
+  <polyline
+     points="163.83487,375.47645 165.12432,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline168" />
+  <polyline
+     points="163.83487,200.47645 165.48460,200.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline170" />
+  <polyline
+     points="163.83487,350.47645 165.75007,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline172" />
+  <polyline
+     points="163.83487,406.72645 165.90177,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline174" />
+  <polyline
+     points="163.83487,331.72645 166.83093,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline176" />
+  <polyline
+     points="163.83487,350.47645 166.83093,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline178" />
+  <polyline
+     points="163.83487,375.47645 166.83093,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline180" />
+  <polyline
+     points="163.83487,406.72645 166.83093,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline182" />
+  <polyline
+     points="163.83487,469.22645 166.83093,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline184" />
+  <polyline
+     points="163.83487,225.47645 169.16330,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline186" />
+  <polyline
+     points="163.83487,256.72645 172.89889,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline188" />
+  <polyline
+     points="163.83487,544.22645 182.00083,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline190" />
+  <polyline
+     points="163.83487,200.47645 191.10276,200.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline192" />
+  <polyline
+     points="165.01054,437.97645 166.14828,437.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline194" />
+  <polyline
+     points="166.18621,425.47645 167.32395,425.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline196" />
+  <polyline
+     points="167.36188,412.97645 168.49962,412.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline198" />
+  <polyline
+     points="168.38584,331.72645 171.38190,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline200" />
+  <polyline
+     points="168.38584,350.47645 171.38190,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline202" />
+  <polyline
+     points="168.38584,375.47645 171.38190,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline204" />
+  <polyline
+     points="168.38584,406.72645 171.38190,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline206" />
+  <polyline
+     points="168.38584,469.22645 171.38190,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline208" />
+  <polyline
+     points="168.53754,406.72645 169.67528,406.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline210" />
+  <polyline
+     points="169.20123,375.47645 170.43378,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline212" />
+  <polyline
+     points="169.20123,350.47645 171.17331,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline214" />
+  <polyline
+     points="169.20123,406.72645 171.45775,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline216" />
+  <polyline
+     points="169.20123,225.47645 172.89889,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline218" />
+  <polyline
+     points="169.71321,394.22645 170.85095,394.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline220" />
+  <polyline
+     points="170.88888,381.72645 172.02662,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline222" />
+  <polyline
+     points="172.06454,375.47645 173.20229,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline224" />
+  <polyline
+     points="172.93681,350.47645 175.53466,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline226" />
+  <polyline
+     points="172.93681,406.72645 175.76221,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline228" />
+  <polyline
+     points="172.93681,331.72645 178.96685,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline230" />
+  <polyline
+     points="172.93681,350.47645 178.96685,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline232" />
+  <polyline
+     points="172.93681,375.47645 178.96685,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline234" />
+  <polyline
+     points="172.93681,406.72645 178.96685,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline236" />
+  <polyline
+     points="172.93681,469.22645 178.96685,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline238" />
+  <polyline
+     points="172.93681,225.47645 182.00083,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline240" />
+  <polyline
+     points="172.93681,256.72645 182.00083,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline242" />
+  <polyline
+     points="173.24021,362.97645 174.37795,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline244" />
+  <polyline
+     points="174.41588,350.47645 175.55362,350.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline246" />
+  <polyline
+     points="175.59154,337.97645 176.72929,337.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline248" />
+  <polyline
+     points="176.76721,331.72645 177.90495,331.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline250" />
+  <polyline
+     points="177.94288,319.22645 179.08062,319.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline252" />
+  <polyline
+     points="179.11855,306.72645 180.25629,306.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline254" />
+  <polyline
+     points="180.29421,300.47645 181.45092,300.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline256" />
+  <polyline
+     points="181.48884,287.97645 182.62658,287.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline258" />
+  <polyline
+     points="182.03875,350.47645 184.57971,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline260" />
+  <polyline
+     points="182.03875,406.72645 184.80726,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline262" />
+  <polyline
+     points="182.03875,331.72645 186.55179,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline264" />
+  <polyline
+     points="182.03875,350.47645 186.55179,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline266" />
+  <polyline
+     points="182.03875,375.47645 186.55179,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline268" />
+  <polyline
+     points="182.03875,406.72645 186.55179,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline270" />
+  <polyline
+     points="182.03875,469.22645 186.55179,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline272" />
+  <polyline
+     points="182.03875,225.47645 187.36718,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline274" />
+  <polyline
+     points="182.03875,256.72645 187.36718,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline276" />
+  <polyline
+     points="182.03875,544.22645 188.06878,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline278" />
+  <polyline
+     points="182.66451,275.47645 183.80225,275.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline280" />
+  <polyline
+     points="183.84018,262.97645 184.97792,262.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline282" />
+  <polyline
+     points="185.01584,256.72645 186.15358,256.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline284" />
+  <polyline
+     points="186.19151,244.22645 187.32925,244.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline286" />
+  <polyline
+     points="187.36718,231.72645 188.50492,231.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline288" />
+  <polyline
+     points="188.54284,225.47645 189.68059,225.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline290" />
+  <polyline
+     points="189.71851,212.97645 190.85625,212.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline292" />
+  <polyline
+     points="191.14069,212.97645 192.67664,212.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline294" />
+  <polyline
+     points="191.14069,412.97645 193.54891,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline296" />
+  <polyline
+     points="191.14069,362.97645 193.56787,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline298" />
+  <polyline
+     points="191.14069,212.97645 194.13674,212.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline300" />
+  <polyline
+     points="191.14069,212.97645 196.46911,212.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline302" />
+  <polyline
+     points="191.14069,244.22645 196.46911,244.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline304" />
+  <polyline
+     points="191.14069,337.97645 197.17072,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline306" />
+  <polyline
+     points="191.14069,362.97645 197.17072,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline308" />
+  <polyline
+     points="191.14069,375.47645 197.17072,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline310" />
+  <polyline
+     points="191.14069,412.97645 197.17072,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline312" />
+  <polyline
+     points="191.14069,437.97645 197.17072,437.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline314" />
+  <polyline
+     points="191.14069,512.97645 197.17072,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline316" />
+  <polyline
+     points="200.24262,381.72645 208.69984,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline318"
+     style="stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="209.34456,375.47645 217.02432,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline320" />
+  <polyline
+     points="218.44650,481.72645 227.28296,481.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline322" />
+  <polyline
+     points="218.44650,362.97645 229.65326,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline324" />
+  <polyline
+     points="218.44650,412.97645 237.56057,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline326" />
+  <polyline
+     points="218.44650,556.72645 244.99382,556.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline328" />
+  <polyline
+     points="218.44650,319.22645 245.71439,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline330" />
+  <polyline
+     points="218.44650,337.97645 245.71439,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline332" />
+  <polyline
+     points="218.44650,350.47645 245.71439,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline334" />
+  <polyline
+     points="218.44650,362.97645 245.71439,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline336" />
+  <polyline
+     points="218.44650,381.72645 245.71439,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline338" />
+  <polyline
+     points="218.44650,362.97645 253.39415,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline340"
+     style="stroke:#ffffff;stroke-opacity:1" />
+  <polyline
+     points="232.91479,381.72645 237.35198,381.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline342" />
+  <polyline
+     points="236.65037,362.97645 238.77416,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline344" />
+  <polyline
+     points="245.75231,437.97645 253.20452,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline346" />
+  <polyline
+     points="245.75231,500.47645 256.56086,500.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline348" />
+  <polyline
+     points="245.75231,406.72645 258.55191,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline350" />
+  <polyline
+     points="245.75231,500.47645 272.73576,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline352" />
+  <polyline
+     points="245.75231,331.72645 273.02020,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline354" />
+  <polyline
+     points="245.75231,350.47645 273.02020,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline356" />
+  <polyline
+     points="245.75231,362.97645 273.02020,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline358" />
+  <polyline
+     points="245.75231,381.72645 273.02020,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline360" />
+  <polyline
+     points="245.75231,425.47645 273.02020,425.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline362" />
+  <polyline
+     points="254.85425,437.97645 258.87427,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline364" />
+  <polyline
+     points="254.85425,331.72645 262.76156,331.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline366" />
+  <polyline
+     points="263.95619,500.47645 268.14687,500.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline368" />
+  <polyline
+     points="263.95619,350.47645 272.64095,350.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline370" />
+  <polyline
+     points="273.05812,375.47645 284.01837,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline372" />
+  <polyline
+     points="273.05812,425.47645 290.21907,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline374" />
+  <polyline
+     points="273.05812,469.22645 293.23409,469.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline376" />
+  <polyline
+     points="273.05812,544.22645 300.21224,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline378" />
+  <polyline
+     points="273.05812,331.72645 300.32601,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline380" />
+  <polyline
+     points="273.05812,350.47645 300.32601,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline382" />
+  <polyline
+     points="273.05812,375.47645 300.32601,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline384" />
+  <polyline
+     points="273.05812,406.72645 300.32601,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline386" />
+  <polyline
+     points="273.05812,469.22645 300.32601,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline388" />
+  <polyline
+     points="273.05812,362.97645 308.23332,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline390"
+     style="fill:#00ff00;fill-opacity:1;stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="287.52641,406.72645 291.90672,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline392" />
+  <polyline
+     points="291.26200,375.47645 295.41476,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline394" />
+  <polyline
+     points="300.36394,412.97645 310.48984,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline396" />
+  <polyline
+     points="300.36394,512.97645 311.55174,512.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline398" />
+  <polyline
+     points="300.36394,469.22645 311.77928,469.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline400" />
+  <polyline
+     points="300.36394,512.97645 326.51305,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline402" />
+  <polyline
+     points="300.36394,337.97645 327.63183,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline404" />
+  <polyline
+     points="300.36394,362.97645 327.63183,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline406" />
+  <polyline
+     points="300.36394,375.47645 327.63183,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline408" />
+  <polyline
+     points="300.36394,412.97645 327.63183,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline410" />
+  <polyline
+     points="300.36394,437.97645 327.63183,437.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline412" />
+  <polyline
+     points="309.46587,375.47645 317.56281,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline414" />
+  <polyline
+     points="318.56781,394.22645 327.29050,394.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline416" />
+  <polyline
+     points="327.66975,362.97645 339.23680,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline418" />
+  <polyline
+     points="327.66975,481.72645 339.65397,481.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline420" />
+  <polyline
+     points="327.66975,412.97645 346.85967,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline422" />
+  <polyline
+     points="327.66975,319.22645 354.93764,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline424" />
+  <polyline
+     points="327.66975,337.97645 354.93764,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline426" />
+  <polyline
+     points="327.66975,350.47645 354.93764,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline428" />
+  <polyline
+     points="327.66975,362.97645 354.93764,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline430" />
+  <polyline
+     points="327.66975,381.72645 354.93764,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline432" />
+  <polyline
+     points="327.66975,556.72645 356.07538,556.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline434" />
+  <polyline
+     points="327.66975,406.72645 414.25193,406.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline436"
+     style="stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="342.13804,381.72645 346.36665,381.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline438" />
+  <polyline
+     points="345.87362,362.97645 347.59920,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline440" />
+  <polyline
+     points="354.97556,406.72645 365.53760,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline442" />
+  <polyline
+     points="354.97556,437.97645 366.37195,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline444" />
+  <polyline
+     points="354.97556,456.72645 366.80808,456.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline446" />
+  <polyline
+     points="354.97556,500.47645 367.41488,500.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline448" />
+  <polyline
+     points="354.97556,500.47645 381.39014,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline450" />
+  <polyline
+     points="354.97556,331.72645 382.24345,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline452" />
+  <polyline
+     points="354.97556,350.47645 382.24345,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline454" />
+  <polyline
+     points="354.97556,362.97645 382.24345,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline456" />
+  <polyline
+     points="354.97556,381.72645 382.24345,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline458" />
+  <polyline
+     points="354.97556,425.47645 382.24345,425.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline460" />
+  <polyline
+     points="364.07750,394.22645 369.25423,394.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline462" />
+  <polyline
+     points="373.17944,381.72645 376.40304,381.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline464" />
+  <polyline
+     points="382.28137,375.47645 393.12785,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline466" />
+  <polyline
+     points="382.28137,425.47645 398.17184,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline468" />
+  <polyline
+     points="382.28137,544.22645 400.44733,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline470" />
+  <polyline
+     points="382.28137,331.72645 409.54926,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline472" />
+  <polyline
+     points="382.28137,350.47645 409.54926,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline474" />
+  <polyline
+     points="382.28137,375.47645 409.54926,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline476" />
+  <polyline
+     points="382.28137,406.72645 409.54926,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline478" />
+  <polyline
+     points="382.28137,469.22645 409.54926,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline480" />
+  <polyline
+     points="382.28137,469.22645 432.43684,469.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline482" />
+  <polyline
+     points="396.74966,406.72645 399.87845,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline484" />
+  <polyline
+     points="400.48525,375.47645 405.56717,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline486" />
+  <polyline
+     points="400.48525,525.47645 408.31671,525.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline488" />
+  <polyline
+     points="409.58719,512.97645 433.15741,512.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline490" />
+  <polyline
+     points="409.58719,512.97645 433.97280,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline492" />
+  <polyline
+     points="409.58719,437.97645 434.08657,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline494" />
+  <polyline
+     points="409.58719,412.97645 434.23827,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline496" />
+  <polyline
+     points="409.58719,337.97645 436.85508,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline498" />
+  <polyline
+     points="409.58719,362.97645 436.85508,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline500" />
+  <polyline
+     points="409.58719,375.47645 436.85508,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline502" />
+  <polyline
+     points="409.58719,412.97645 436.85508,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline504" />
+  <polyline
+     points="409.58719,437.97645 436.85508,437.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline506" />
+  <polyline
+     points="418.68912,394.22645 426.61540,394.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline508" />
+  <polyline
+     points="427.79106,381.72645 434.86403,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline510" />
+  <polyline
+     points="436.89300,375.47645 445.36918,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline512" />
+  <polyline
+     points="436.89300,375.47645 447.18957,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline514" />
+  <polyline
+     points="436.89300,469.22645 450.79242,469.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline516" />
+  <polyline
+     points="436.89300,544.22645 453.48507,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline518" />
+  <polyline
+     points="436.89300,425.47645 454.90725,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline520" />
+  <polyline
+     points="436.89300,275.47645 464.16089,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline522" />
+  <polyline
+     points="436.89300,300.47645 464.16089,300.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline524" />
+  <polyline
+     points="436.89300,331.72645 464.16089,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline526" />
+  <polyline
+     points="436.89300,394.22645 464.16089,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline528" />
+  <polyline
+     points="436.89300,406.72645 464.16089,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline530" />
+  <polyline
+     points="445.99494,394.22645 462.30258,394.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline532"
+     style="fill:#00ff00;fill-opacity:1;stroke:#00ff00;stroke-opacity:1" />
+  <polyline
+     points="451.36129,406.72645 456.10188,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline534" />
+  <polyline
+     points="455.09687,500.47645 463.87645,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline536" />
+  <polyline
+     points="455.09687,375.47645 470.96838,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline538" />
+  <polyline
+     points="464.19881,394.22645 471.53725,394.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline540" />
+  <polyline
+     points="464.19881,512.97645 474.98840,512.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline542" />
+  <polyline
+     points="464.19881,469.22645 476.50539,469.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline544" />
+  <polyline
+     points="464.19881,412.97645 476.73294,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline546" />
+  <polyline
+     points="464.19881,512.97645 480.29786,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline548" />
+  <polyline
+     points="464.19881,287.97645 491.46670,287.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline550" />
+  <polyline
+     points="464.19881,300.47645 491.46670,300.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline552" />
+  <polyline
+     points="464.19881,337.97645 491.46670,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline554" />
+  <polyline
+     points="464.19881,362.97645 491.46670,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline556" />
+  <polyline
+     points="464.19881,412.97645 491.46670,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline558" />
+  <polyline
+     points="473.30075,375.47645 477.66210,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline560" />
+  <polyline
+     points="473.30075,381.72645 479.57729,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline562" />
+  <polyline
+     points="482.40269,375.47645 488.28102,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline564" />
+  <polyline
+     points="482.40269,525.47645 491.46670,525.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline566" />
+  <polyline
+     points="491.50462,362.97645 498.97580,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline568" />
+  <polyline
+     points="491.50462,362.97645 504.49385,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline570" />
+  <polyline
+     points="491.50462,412.97645 511.96502,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline572" />
+  <polyline
+     points="491.50462,456.72645 514.37324,456.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline574" />
+  <polyline
+     points="491.50462,262.97645 518.77251,262.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline576" />
+  <polyline
+     points="491.50462,287.97645 518.77251,287.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline578" />
+  <polyline
+     points="491.50462,319.22645 518.77251,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline580" />
+  <polyline
+     points="491.50462,381.72645 518.77251,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline582" />
+  <polyline
+     points="491.50462,394.22645 518.77251,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline584" />
+  <polyline
+     points="491.50462,531.72645 518.77251,531.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline586" />
+  <polyline
+     points="500.60656,381.72645 506.50386,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline588" />
+  <polyline
+     points="505.97291,394.22645 511.73747,394.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline590" />
+  <polyline
+     points="509.70850,362.97645 515.90919,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline592" />
+  <polyline
+     points="509.70850,381.72645 517.02797,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline594" />
+  <polyline
+     points="518.81044,425.47645 521.18073,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline596" />
+  <polyline
+     points="518.81044,381.72645 526.67982,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline598"
+     style="stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="518.81044,437.97645 529.82757,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline600" />
+  <polyline
+     points="518.81044,500.47645 531.64796,500.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline602" />
+  <polyline
+     points="518.81044,406.72645 535.72487,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline604" />
+  <polyline
+     points="518.81044,500.47645 536.97639,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline606" />
+  <polyline
+     points="518.81044,256.72645 546.07833,256.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline608" />
+  <polyline
+     points="518.81044,287.97645 546.07833,287.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline610" />
+  <polyline
+     points="518.81044,306.72645 546.07833,306.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline612" />
+  <polyline
+     points="518.81044,331.72645 546.07833,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline614" />
+  <polyline
+     points="518.81044,406.72645 546.07833,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline616" />
+  <polyline
+     points="527.91237,375.47645 533.58212,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline618" />
+  <polyline
+     points="537.01431,362.97645 543.84077,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline620" />
+  <polyline
+     points="537.01431,512.97645 546.07833,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline622" />
+  <polyline
+     points="546.11625,350.47645 553.66327,350.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline624" />
+  <polyline
+     points="546.11625,375.47645 557.00065,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline626" />
+  <polyline
+     points="546.11625,425.47645 565.05966,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline628" />
+  <polyline
+     points="546.11625,525.47645 573.38414,525.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline630" />
+  <polyline
+     points="546.11625,450.47645 574.52188,450.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline632" />
+  <polyline
+     points="546.11625,275.47645 600.68995,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline634" />
+  <polyline
+     points="546.11625,275.47645 600.68995,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline636" />
+  <polyline
+     points="546.11625,300.47645 600.68995,300.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline638" />
+  <polyline
+     points="546.11625,331.72645 600.68995,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline640" />
+  <polyline
+     points="546.11625,331.72645 600.68995,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline642" />
+  <polyline
+     points="546.11625,375.47645 600.68995,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline644" />
+  <polyline
+     points="555.21819,375.47645 561.89294,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline646" />
+  <polyline
+     points="555.21819,406.72645 562.17738,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline648" />
+  <polyline
+     points="564.32012,375.47645 567.96090,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline650" />
+  <polyline
+     points="564.32012,350.47645 570.97592,350.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline652" />
+  <polyline
+     points="573.42206,350.47645 580.28644,350.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline654" />
+  <polyline
+     points="573.42206,425.47645 584.00306,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline656" />
+  <polyline
+     points="573.42206,556.72645 591.58801,556.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline658" />
+  <polyline
+     points="573.42206,331.72645 634.06372,331.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline660"
+     style="stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="582.52400,450.47645 584.68571,450.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline662" />
+  <polyline
+     points="591.62594,450.47645 594.88747,450.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline664" />
+  <polyline
+     points="591.62594,406.72645 596.04417,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline666" />
+  <polyline
+     points="591.62594,525.47645 600.68995,525.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline668" />
+  <polyline
+     points="600.72787,200.47645 605.24092,200.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline670" />
+  <polyline
+     points="600.72787,387.97645 610.91067,387.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline672" />
+  <polyline
+     points="600.72787,519.22645 627.99576,519.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline674" />
+  <polyline
+     points="600.72787,275.47645 655.30158,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline676" />
+  <polyline
+     points="600.72787,312.97645 655.30158,312.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline678" />
+  <polyline
+     points="600.72787,369.22645 655.30158,369.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline680" />
+  <polyline
+     points="605.27884,219.22645 609.79189,219.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline682" />
+  <polyline
+     points="609.82981,237.97645 614.34286,237.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline684" />
+  <polyline
+     points="609.82981,406.72645 623.02762,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline686" />
+  <polyline
+     points="614.38078,256.72645 618.89383,256.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline688" />
+  <polyline
+     points="618.93175,275.47645 623.44479,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline690" />
+  <polyline
+     points="618.93175,425.47645 625.41688,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline692" />
+  <polyline
+     points="618.93175,387.97645 625.96679,387.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline694" />
+  <polyline
+     points="623.48272,294.22645 627.99576,294.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline696" />
+  <polyline
+     points="628.03369,406.72645 630.19540,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline698" />
+  <polyline
+     points="628.03369,387.97645 630.25228,387.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline700" />
+  <polyline
+     points="628.03369,312.97645 632.54673,312.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline702" />
+  <polyline
+     points="628.03369,369.22645 636.18751,369.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline704" />
+  <polyline
+     points="628.03369,519.22645 637.09770,519.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline706" />
+  <polyline
+     points="628.03369,425.47645 640.94706,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline708" />
+  <polyline
+     points="637.13562,337.97645 643.03292,337.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline710" />
+  <polyline
+     points="637.13562,387.97645 646.02898,387.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline712" />
+  <polyline
+     points="637.13562,481.72645 646.19964,481.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline714" />
+  <polyline
+     points="646.23756,406.72645 647.84936,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline716" />
+  <polyline
+     points="646.23756,350.47645 653.32949,350.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline718" />
+  <polyline
+     points="646.23756,500.47645 655.30158,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline720" />
+  <polyline
+     points="655.33950,437.97645 660.93340,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline722" />
+  <polyline
+     points="655.33950,412.97645 664.36559,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline724" />
+  <polyline
+     points="655.33950,381.72645 666.07220,381.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline726" />
+  <polyline
+     points="655.33950,512.97645 666.41352,512.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline728" />
+  <polyline
+     points="655.33950,244.22645 682.60739,244.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline730" />
+  <polyline
+     points="655.33950,275.47645 682.60739,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline732" />
+  <polyline
+     points="655.33950,287.97645 682.60739,287.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline734" />
+  <polyline
+     points="655.33950,306.72645 682.60739,306.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline736" />
+  <polyline
+     points="655.33950,394.22645 682.60739,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline738" />
+  <polyline
+     points="655.33950,512.97645 682.60739,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline740" />
+  <polyline
+     points="655.33950,362.97645 692.01272,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline742"
+     style="stroke:#ffffff;stroke-opacity:1" />
+  <polyline
+     points="664.44144,437.97645 672.04535,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline744" />
+  <polyline
+     points="673.54337,437.97645 676.00848,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline746" />
+  <polyline
+     points="673.54337,412.97645 677.01349,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline748" />
+  <polyline
+     points="682.64531,437.97645 689.43384,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline750" />
+  <polyline
+     points="682.64531,500.47645 692.90395,500.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline752" />
+  <polyline
+     points="682.64531,406.72645 693.39698,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline754" />
+  <polyline
+     points="682.64531,256.72645 709.91320,256.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline756" />
+  <polyline
+     points="682.64531,275.47645 709.91320,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline758" />
+  <polyline
+     points="682.64531,287.97645 709.91320,287.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline760" />
+  <polyline
+     points="682.64531,306.72645 709.91320,306.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline762" />
+  <polyline
+     points="682.64531,350.47645 709.91320,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline764" />
+  <polyline
+     points="682.64531,406.72645 709.91320,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline766" />
+  <polyline
+     points="682.64531,500.47645 709.91320,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline768" />
+  <polyline
+     points="691.74725,331.72645 698.64955,331.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline770" />
+  <polyline
+     points="691.74725,437.97645 701.30428,437.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline772" />
+  <polyline
+     points="700.84919,406.72645 704.56581,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline774" />
+  <polyline
+     points="700.84919,350.47645 707.25847,350.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline776" />
+  <polyline
+     points="709.95112,275.47645 719.01514,275.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline778" />
+  <polyline
+     points="709.95112,331.72645 719.01514,331.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline780" />
+  <polyline
+     points="709.95112,425.47645 723.05412,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline782" />
+  <polyline
+     points="709.95112,544.22645 728.11708,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline784" />
+  <polyline
+     points="709.95112,469.22645 730.14605,469.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline786" />
+  <polyline
+     points="709.95112,256.72645 737.21901,256.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline788" />
+  <polyline
+     points="709.95112,275.47645 737.21901,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline790" />
+  <polyline
+     points="709.95112,300.47645 737.21901,300.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline792" />
+  <polyline
+     points="709.95112,331.72645 737.21901,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline794" />
+  <polyline
+     points="709.95112,394.22645 737.21901,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline796" />
+  <polyline
+     points="709.95112,406.72645 737.21901,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline798" />
+  <polyline
+     points="709.95112,362.97645 745.20217,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline800"
+     style="stroke:#ffffff;stroke-opacity:1" />
+  <polyline
+     points="719.05306,300.47645 728.11708,300.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline802" />
+  <polyline
+     points="719.05306,350.47645 728.11708,350.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline804" />
+  <polyline
+     points="719.05306,406.72645 728.64802,406.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline806" />
+  <polyline
+     points="728.15500,425.47645 731.96644,425.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline808" />
+  <polyline
+     points="728.15500,331.72645 737.21901,331.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline810" />
+  <polyline
+     points="728.15500,375.47645 737.21901,375.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline812" />
+  <polyline
+     points="728.15500,469.22645 737.21901,469.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline814" />
+  <polyline
+     points="737.25694,412.97645 743.62829,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline816" />
+  <polyline
+     points="737.25694,469.22645 752.88193,469.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline818" />
+  <polyline
+     points="737.25694,512.97645 754.58854,512.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline820" />
+  <polyline
+     points="737.25694,262.97645 764.52483,262.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline822" />
+  <polyline
+     points="737.25694,287.97645 764.52483,287.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline824" />
+  <polyline
+     points="737.25694,300.47645 764.52483,300.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline826" />
+  <polyline
+     points="737.25694,337.97645 764.52483,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline828" />
+  <polyline
+     points="737.25694,337.97645 764.52483,337.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline830" />
+  <polyline
+     points="737.25694,362.97645 764.52483,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline832" />
+  <polyline
+     points="737.25694,394.22645 764.52483,394.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline834" />
+  <polyline
+     points="737.25694,412.97645 764.52483,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline836" />
+  <polyline
+     points="737.25694,512.97645 764.52483,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline838" />
+  <polyline
+     points="746.35887,412.97645 753.33703,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline840" />
+  <polyline
+     points="746.35887,375.47645 754.11448,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline842" />
+  <polyline
+     points="755.46081,412.97645 757.60356,412.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline844" />
+  <polyline
+     points="755.46081,394.22645 763.89907,394.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline846" />
+  <polyline
+     points="764.56275,212.97645 766.98993,212.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline848" />
+  <polyline
+     points="764.56275,462.97645 776.14876,462.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline850" />
+  <polyline
+     points="764.56275,419.22645 778.02603,419.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline852" />
+  <polyline
+     points="764.56275,362.97645 789.66893,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline854" />
+  <polyline
+     points="764.56275,319.22645 791.83064,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline856" />
+  <polyline
+     points="764.56275,319.22645 791.83064,319.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline858" />
+  <polyline
+     points="764.56275,344.22645 791.83064,344.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline860" />
+  <polyline
+     points="764.56275,344.22645 791.83064,344.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline862" />
+  <polyline
+     points="764.56275,362.97645 791.83064,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline864" />
+  <polyline
+     points="764.56275,362.97645 791.83064,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline866" />
+  <polyline
+     points="764.56275,394.22645 791.83064,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline868" />
+  <polyline
+     points="764.56275,462.97645 791.83064,462.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline870" />
+  <polyline
+     points="764.56275,537.97645 791.83064,537.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline872" />
+  <polyline
+     points="764.56275,362.97645 832.56181,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline874"
+     style="stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="764.56275,212.97645 837.34033,212.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline876" />
+  <polyline
+     points="773.66469,394.22645 789.68789,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline878" />
+  <polyline
+     points="779.03104,462.97645 785.42136,462.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline880" />
+  <polyline
+     points="782.76662,419.22645 804.42165,419.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline882" />
+  <polyline
+     points="788.13298,244.22645 791.83064,244.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline884" />
+  <polyline
+     points="788.13298,462.97645 804.51646,462.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline886" />
+  <polyline
+     points="791.86856,494.22645 810.03451,494.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline888" />
+  <polyline
+     points="791.86856,362.97645 815.17331,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline890" />
+  <polyline
+     points="791.86856,269.22645 819.13645,269.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline892" />
+  <polyline
+     points="791.86856,287.97645 819.13645,287.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline894" />
+  <polyline
+     points="791.86856,319.22645 819.13645,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline896" />
+  <polyline
+     points="791.86856,319.22645 819.13645,319.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline898" />
+  <polyline
+     points="791.86856,344.22645 819.13645,344.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline900" />
+  <polyline
+     points="791.86856,362.97645 819.13645,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline902" />
+  <polyline
+     points="791.86856,362.97645 819.13645,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline904" />
+  <polyline
+     points="791.86856,394.22645 819.13645,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline906" />
+  <polyline
+     points="800.97050,394.22645 812.78406,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline908" />
+  <polyline
+     points="806.33685,419.22645 814.83199,419.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline910" />
+  <polyline
+     points="810.07244,462.97645 814.50963,462.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline912" />
+  <polyline
+     points="810.07244,537.97645 819.13645,537.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline914" />
+  <polyline
+     points="819.17437,450.47645 820.31212,450.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline916" />
+  <polyline
+     points="819.17437,225.47645 821.31712,225.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline918" />
+  <polyline
+     points="819.17437,225.47645 824.50280,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline920" />
+  <polyline
+     points="819.17437,256.72645 828.23839,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline922" />
+  <polyline
+     points="819.17437,469.22645 832.82728,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline924" />
+  <polyline
+     points="819.17437,544.22645 837.34033,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline926" />
+  <polyline
+     points="819.17437,425.47645 841.98611,425.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline928" />
+  <polyline
+     points="819.17437,375.47645 842.04299,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline930" />
+  <polyline
+     points="819.17437,331.72645 846.44226,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline932" />
+  <polyline
+     points="819.17437,350.47645 846.44226,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline934" />
+  <polyline
+     points="819.17437,375.47645 846.44226,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline936" />
+  <polyline
+     points="819.17437,406.72645 846.44226,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline938" />
+  <polyline
+     points="820.35004,437.97645 821.48778,437.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline940" />
+  <polyline
+     points="821.52571,425.47645 822.66345,425.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline942" />
+  <polyline
+     points="822.70138,412.97645 823.83912,412.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline944" />
+  <polyline
+     points="823.87704,406.72645 825.01478,406.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline946" />
+  <polyline
+     points="824.54073,225.47645 828.23839,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline948" />
+  <polyline
+     points="825.05271,394.22645 826.19045,394.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline950" />
+  <polyline
+     points="826.22838,381.72645 827.36612,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline952" />
+  <polyline
+     points="827.40404,375.47645 828.54179,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline954" />
+  <polyline
+     points="828.27631,225.47645 837.34033,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline956" />
+  <polyline
+     points="828.27631,256.72645 837.34033,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline958" />
+  <polyline
+     points="828.27631,406.72645 842.04299,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline960" />
+  <polyline
+     points="828.57971,362.97645 829.71745,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline962" />
+  <polyline
+     points="829.75538,350.47645 830.89312,350.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline964" />
+  <polyline
+     points="830.93104,337.97645 832.06879,337.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline966" />
+  <polyline
+     points="832.10671,331.72645 833.24445,331.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline968" />
+  <polyline
+     points="833.28238,319.22645 834.42012,319.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline970" />
+  <polyline
+     points="834.45805,306.72645 835.59579,306.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline972" />
+  <polyline
+     points="835.63371,300.47645 836.79042,300.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline974" />
+  <polyline
+     points="836.82834,287.97645 837.96608,287.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline976" />
+  <polyline
+     points="837.37825,244.22645 839.72958,244.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline978" />
+  <polyline
+     points="837.37825,469.22645 842.17573,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline980" />
+  <polyline
+     points="837.37825,225.47645 842.70668,225.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline982" />
+  <polyline
+     points="837.37825,256.72645 842.70668,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline984" />
+  <polyline
+     points="837.37825,244.22645 846.44226,244.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline986" />
+  <polyline
+     points="837.37825,469.22645 846.44226,469.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline988" />
+  <polyline
+     points="838.00401,275.47645 839.14175,275.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline990" />
+  <polyline
+     points="839.17968,262.97645 840.31742,262.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline992" />
+  <polyline
+     points="840.35534,256.72645 841.49308,256.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline994" />
+  <polyline
+     points="841.53101,244.22645 842.66875,244.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline996" />
+  <polyline
+     points="842.70668,231.72645 843.84442,231.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline998" />
+  <polyline
+     points="843.88234,225.47645 845.02009,225.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1000" />
+  <polyline
+     points="845.05801,212.97645 846.19575,212.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1002" />
+  <polyline
+     points="846.48019,212.97645 848.58501,212.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1004" />
+  <polyline
+     points="846.48019,412.97645 849.38143,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1006" />
+  <polyline
+     points="846.48019,512.97645 849.47624,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1008" />
+  <polyline
+     points="846.48019,437.97645 849.57105,437.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1010" />
+  <polyline
+     points="846.48019,337.97645 850.99323,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1012" />
+  <polyline
+     points="846.48019,362.97645 850.99323,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1014" />
+  <polyline
+     points="846.48019,375.47645 850.99323,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1016" />
+  <polyline
+     points="846.48019,394.22645 850.99323,394.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1018" />
+  <polyline
+     points="846.48019,212.97645 851.80861,212.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1020" />
+  <polyline
+     points="846.48019,244.22645 851.80861,244.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1022" />
+  <polyline
+     points="846.48019,212.97645 852.51022,212.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1024" />
+  <polyline
+     points="855.58212,381.72645 863.77387,381.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1026" />
+  <polyline
+     points="864.68406,375.47645 873.08439,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1028" />
+  <polyline
+     points="873.78600,556.72645 900.33332,556.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1030" />
+  <polyline
+     points="873.78600,262.97645 901.05389,262.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1032" />
+  <polyline
+     points="873.78600,319.22645 901.05389,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1034" />
+  <polyline
+     points="873.78600,319.22645 901.05389,319.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1036" />
+  <polyline
+     points="873.78600,337.97645 901.05389,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1038" />
+  <polyline
+     points="873.78600,350.47645 901.05389,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1040" />
+  <polyline
+     points="873.78600,362.97645 901.05389,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1042" />
+  <polyline
+     points="873.78600,362.97645 901.05389,362.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1044" />
+  <polyline
+     points="873.78600,381.72645 901.05389,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1046" />
+  <polyline
+     points="873.78600,362.97645 908.73365,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1048"
+     style="stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="873.78600,306.72645 928.35970,306.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1050" />
+  <polyline
+     points="901.09181,500.47645 928.07526,500.47645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1052" />
+  <polyline
+     points="901.09181,256.72645 928.35970,256.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1054" />
+  <polyline
+     points="901.09181,306.72645 928.35970,306.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1056" />
+  <polyline
+     points="901.09181,331.72645 928.35970,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1058" />
+  <polyline
+     points="901.09181,350.47645 928.35970,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1060" />
+  <polyline
+     points="901.09181,350.47645 928.35970,350.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1062" />
+  <polyline
+     points="901.09181,362.97645 928.35970,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1064" />
+  <polyline
+     points="901.09181,381.72645 928.35970,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1066" />
+  <polyline
+     points="901.09181,425.47645 928.35970,425.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1068" />
+  <polyline
+     points="910.19375,331.72645 918.10106,331.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1070" />
+  <polyline
+     points="919.29569,350.47645 927.98045,350.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1072" />
+  <polyline
+     points="928.39762,544.22645 955.55174,544.22645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1074" />
+  <polyline
+     points="928.39762,231.72645 955.66551,231.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1076" />
+  <polyline
+     points="928.39762,275.47645 955.66551,275.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1078" />
+  <polyline
+     points="928.39762,300.47645 955.66551,300.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1080" />
+  <polyline
+     points="928.39762,331.72645 955.66551,331.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1082" />
+  <polyline
+     points="928.39762,331.72645 955.66551,331.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1084" />
+  <polyline
+     points="928.39762,350.47645 955.66551,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1086" />
+  <polyline
+     points="928.39762,375.47645 955.66551,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1088" />
+  <polyline
+     points="928.39762,406.72645 955.66551,406.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1090" />
+  <polyline
+     points="928.39762,469.22645 955.66551,469.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1092" />
+  <polyline
+     points="928.39762,362.97645 963.57282,362.97645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1094"
+     style="stroke:#ffffff;stroke-opacity:1" />
+  <polyline
+     points="955.70344,287.97645 973.86939,287.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1096" />
+  <polyline
+     points="955.70344,512.97645 981.85255,512.97645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1098" />
+  <polyline
+     points="955.70344,231.72645 982.97133,231.72645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1100" />
+  <polyline
+     points="955.70344,275.47645 982.97133,275.47645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1102" />
+  <polyline
+     points="955.70344,337.97645 982.97133,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1104" />
+  <polyline
+     points="955.70344,337.97645 982.97133,337.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1106" />
+  <polyline
+     points="955.70344,362.97645 982.97133,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1108" />
+  <polyline
+     points="955.70344,375.47645 982.97133,375.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1110" />
+  <polyline
+     points="955.70344,412.97645 982.97133,412.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1112" />
+  <polyline
+     points="955.70344,437.97645 982.97133,437.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1114" />
+  <polyline
+     points="964.80537,375.47645 972.90231,375.47645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1116"
+     style="stroke:#ffffff;stroke-opacity:1" />
+  <polyline
+     points="973.90731,394.22645 982.63000,394.22645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1118"
+     style="stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="973.90731,275.47645 982.97133,275.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1120" />
+  <polyline
+     points="983.00925,187.97645 1000.00000,187.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1122" />
+  <polyline
+     points="983.00925,244.22645 1000.00000,244.22645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1124" />
+  <polyline
+     points="983.00925,287.97645 1000.00000,287.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1126" />
+  <polyline
+     points="983.00925,287.97645 1000.00000,287.97645"
+     stroke="#9ce7a5"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1128" />
+  <polyline
+     points="983.00925,319.22645 1000.00000,319.22645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1130" />
+  <polyline
+     points="983.00925,337.97645 1000.00000,337.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1132" />
+  <polyline
+     points="983.00925,350.47645 1000.00000,350.47645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1134" />
+  <polyline
+     points="983.00925,362.97645 1000.00000,362.97645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1136" />
+  <polyline
+     points="983.00925,381.72645 1000.00000,381.72645"
+     stroke="#68b6ff"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1138" />
+  <polyline
+     points="983.00925,406.72645 1000.00000,406.72645"
+     stroke="#c29afa"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1140"
+     style="stroke:#fffffa;stroke-opacity:1" />
+  <polyline
+     points="983.00925,556.72645 1000.00000,556.72645"
+     stroke="#f2f0e7"
+     stroke-width="3"
+     stroke-linecap="round"
+     fill="none"
+     id="polyline1142" />
+</svg>

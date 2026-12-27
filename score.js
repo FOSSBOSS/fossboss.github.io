@@ -12,7 +12,9 @@ const brushes = [
 const MaxFRQ = 10000;
 const octaves = -8;
 let active = 0, strokes = [], drawing = null, pointer = null;
-let tool = "freehand", selectedStroke = null, dragMode = null, dragStart, originalPoints, endpointIndex;
+let tool = document.querySelector('[name=tool]:checked').value;
+// press: a pointer that is down but may still turn out to be a tap rather than a drag.
+let selectedStroke = null, press = null, dragMode = null, dragStart, originalPoints, endpointIndex, reach = 12;
 let seconds = 8, audio, source, origin = 0;
 let w = 0, h = 0, ratio = 1;
 let cursor = [0, .5], heldArrow = null, keyStroke = null;
@@ -70,10 +72,11 @@ function render() {
   if (selectedStroke) {
     pen.save(); pen.strokeStyle = '#d3f58b'; pen.lineWidth = 7; pen.globalAlpha = .3;
     pen.beginPath(); selectedStroke.points.forEach((p,i) => { const [x,y] = screenPoint(p); if(i) pen.lineTo(x,y); else pen.moveTo(x,y); }); pen.stroke(); pen.globalAlpha = 1;
-    for (const p of [selectedStroke.points[0], selectedStroke.points.at(-1)]) { const [x,y] = screenPoint(p); pen.fillStyle = '#fff'; pen.fillRect(x-5,y-5,10,10); pen.lineWidth=2; pen.strokeRect(x-5,y-5,10,10); }
+    const r = reach > 12 ? 8 : 5;
+    for (const p of [selectedStroke.points[0], selectedStroke.points.at(-1)]) { const [x,y] = screenPoint(p); pen.fillStyle = '#fff'; pen.fillRect(x-r,y-r,2*r,2*r); pen.lineWidth=2; pen.strokeRect(x-r,y-r,2*r,2*r); }
     pen.restore();
   }
-  if (document.activeElement === canvas && tool !== 'select') {
+  if (document.activeElement === canvas && !selectedStroke && tool !== 'edit') {
     const x = left + dx * cursor[0], y = topY + dy * cursor[1];
     pen.strokeStyle = '#d3f58b'; pen.lineWidth = 2;
     pen.beginPath(); pen.arc(x, y, 6, 0, Math.PI * 2); pen.stroke();
@@ -102,32 +105,84 @@ function point(e) {
 function screenPoint([x,y]) { return [left+x*(w-left-right), topY+y*(h-topY-bottom)]; }
 function pointDistance(a,b) { const [x,y]=screenPoint(a), [u,v]=screenPoint(b); return Math.hypot(x-u,y-v); }
 function segmentDistance(p,a,b) { const [x,y]=screenPoint(p), [u,v]=screenPoint(a), [r,t]=screenPoint(b); const dx=r-u,dy=t-v; const q=dx*dx+dy*dy ? clamp(((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy)) : 0; return Math.hypot(x-u-q*dx,y-v-q*dy); }
-function findStroke(p) { return [...strokes].reverse().find(s=>s.points.length===1 ? pointDistance(p,s.points[0])<12 : s.points.some((a,i)=>i>0 && segmentDistance(p,s.points[i-1],a)<12)) || null; }
-$('tool').onchange=e=>{ if(pointer!==null) finish({pointerId:pointer}); finishArrow(); tool=e.target.value; selectedStroke=null; canvas.style.cursor=tool==='select'?'default':'crosshair'; render(); };
+function strokeDistance(p,s) { return s.points.length===1 ? pointDistance(p,s.points[0]) : Math.min(...s.points.slice(1).map((b,i)=>segmentDistance(p,s.points[i],b))); }
+function findStroke(p) {
+  let best = null, near = reach;
+  for (const s of strokes) { const d = strokeDistance(p, s); if (d <= near) { best = s; near = d; } }
+  return best;
+}
+function findEndpoint(p, s) {
+  // Short lines get smaller end grips, so their middle can still be grabbed.
+  const xy = s.points.map(screenPoint), xs = xy.map(q => q[0]), ys = xy.map(q => q[1]);
+  const size = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+  const grip = Math.min(reach, Math.max(6, size / 3));
+  const last = s.points.length - 1, a = pointDistance(p, s.points[0]), b = pointDistance(p, s.points[last]);
+  return Math.min(a, b) > grip ? -1 : a <= b ? 0 : last;
+}
+$('tool').onchange = e => {
+  if (pointer !== null) finish({pointerId: pointer});
+  finishArrow(); tool = e.target.value;
+  if (tool !== 'edit') selectedStroke = null;
+  canvas.style.cursor = tool === 'edit' ? 'default' : 'crosshair'; render();
+};
+// Edit grabs whatever line is pressed and never draws. Freehand and Line can
+// edit too: tap a line to select it; drag the selected
+// line to move it or an end to reshape it; any other drag draws a new line.
 canvas.onpointerdown = e => {
   if (pointer !== null || e.button !== 0) return;
   finishArrow(); canvas.focus(); cursor = point(e);
   pointer = e.pointerId; canvas.setPointerCapture(pointer);
-  if(tool==='select') {
-    if(selectedStroke) for(const i of [0,selectedStroke.points.length-1]) if(pointDistance(cursor,selectedStroke.points[i])<12) { dragMode='endpoint'; endpointIndex=i; render(); return; }
-    selectedStroke=findStroke(cursor);
-    if(selectedStroke) {dragMode='move'; dragStart=cursor; originalPoints=selectedStroke.points.map(p=>[...p]);}
-  } else { selectedStroke=null; drawing={ink:active,points:tool==='line'?[cursor,cursor]:[cursor]}; strokes.push(drawing); }
+  reach = e.pointerType === 'mouse' ? 12 : 22;
+  press = {at: cursor, hit: findStroke(cursor), slop: e.pointerType === 'mouse' ? 3 : 8};
+  if (selectedStroke) {
+    endpointIndex = findEndpoint(cursor, selectedStroke);
+    press.mode = endpointIndex >= 0 ? 'endpoint' : strokeDistance(cursor, selectedStroke) <= reach ? 'move' : null;
+  }
+  if (tool === 'edit' && !press.mode) {
+    selectedStroke = press.hit;
+    if (press.hit) { press.mode = 'move'; press.fresh = true; }
+  }
   render();
 };
+function beginDrag() {
+  if (press.mode) {
+    dragMode = press.mode; dragStart = press.at;
+    originalPoints = selectedStroke.points.map(p => [...p]);
+  } else if (tool !== 'edit') {
+    selectedStroke = null;
+    drawing = {ink: active, points: tool === 'line' ? [press.at, press.at] : [press.at]};
+    strokes.push(drawing);
+  }
+  press = null;
+}
 canvas.onpointermove = e => {
-  if(e.pointerId!==pointer) return; cursor=point(e);
-  if(dragMode==='endpoint' && selectedStroke) selectedStroke.points[endpointIndex]=cursor;
-  else if(dragMode==='move' && selectedStroke) {
-    let dx=cursor[0]-dragStart[0],dy=cursor[1]-dragStart[1];
-    for(const [x,y] of originalPoints) {dx=Math.max(-x,Math.min(1-x,dx));dy=Math.max(-y,Math.min(1-y,dy));}
-    selectedStroke.points=originalPoints.map(([x,y])=>[x+dx,y+dy]);
-  } else if(drawing) {if(tool==='line') drawing.points[1]=cursor; else drawing.points.push(cursor);}
+  if (e.pointerId !== pointer) return;
+  cursor = point(e);
+  if (press) { if (pointDistance(press.at, cursor) < press.slop) return; beginDrag(); }
+  let dx = cursor[0] - (dragStart?.[0] ?? 0), dy = cursor[1] - (dragStart?.[1] ?? 0);
+  if (dragMode === 'endpoint') {
+    const [x, y] = originalPoints[endpointIndex];
+    selectedStroke.points[endpointIndex] = [clamp(x + dx), clamp(y + dy)];
+  } else if (dragMode === 'move') {
+    for (const [x, y] of originalPoints) { dx = Math.max(-x, Math.min(1 - x, dx)); dy = Math.max(-y, Math.min(1 - y, dy)); }
+    selectedStroke.points = originalPoints.map(([x, y]) => [x + dx, y + dy]);
+  } else if (drawing) { if (tool === 'line') drawing.points[1] = cursor; else drawing.points.push(cursor); }
   render();
 };
+function tap() {
+  if (press.fresh) return;                            // Edit just selected it: keep it
+  if (press.mode) selectedStroke = null;             // tap the selected line again: let go
+  else if (press.hit) selectedStroke = press.hit;    // tap a line: select it
+  else if (selectedStroke) selectedStroke = null;    // tap empty space: let go
+  else if (tool !== 'edit') strokes.push({ink: active, points: [press.at]});  // nothing selected: a dot
+}
 function finish(e) {
-  if(pointer!==e.pointerId) return;
-  drawing=null; pointer=null; dragMode=null; originalPoints=null; updateSound(); render();
+  if (pointer !== e.pointerId) return;
+  if (press && e.type === 'pointerup') tap();
+  const changed = drawing || dragMode || press;
+  press = null; drawing = null; pointer = null; dragMode = null; originalPoints = null;
+  if (changed) updateSound();
+  render();
 }
 $('delete').onclick=()=>{if(!selectedStroke)return; strokes=strokes.filter(s=>s!==selectedStroke); selectedStroke=null; updateSound();render();};
 canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = finish;
@@ -139,10 +194,14 @@ canvas.onfocus = render;
 canvas.onblur = () => { finishArrow(); render(); };
 window.addEventListener('blur', finishArrow);
 canvas.onkeydown = e => {
-  if (tool === 'select') { if(e.key==='Delete' || e.key==='Backspace') {e.preventDefault(); $('delete').click();} return; }
+  if (pointer === null && selectedStroke) {
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); $('delete').click(); return; }
+    if (e.key === 'Escape') { selectedStroke = null; render(); return; }
+  }
   if (pointer !== null || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-  e.preventDefault();
+  if (tool === 'edit') return;
+  e.preventDefault(); selectedStroke = null;
   const [x, y] = cursor;
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
     finishArrow(); cursor = [x, clamp(y + (e.key === 'ArrowUp' ? -1 : 1) / (12 * Math.abs(octaves)))];
@@ -223,7 +282,7 @@ $('duration').oninput = e => {
 };
 function edit(clear) {
   finishArrow(); pointer = null; drawing = null;
-  selectedStroke = null; dragMode = null;
+  selectedStroke = null; dragMode = null; press = null;
   if (clear) strokes = []; else strokes.pop();
   updateSound(); render();
 }

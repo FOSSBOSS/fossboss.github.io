@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kirigami scale generator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#211616);--ink:light-dark(#2b1214,#f8e9e6);--soft:light-dark(#6d4d4f,#cfaeab);--line:light-dark(#e6d3d0,#4a3231);--red:light-dark(#c02a37,#ff7a80);--on:light-dark(#fff,#2b1214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#stage{height:56vh;min-height:320px;background:var(--gap,#e6d9c3)}
+#stage svg{display:block;width:100%;height:100%}
+#panel{padding:22px max(16px,3vw) 40px}
+h1{font-size:32px;line-height:1.05;margin:0 0 16px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--red);border-radius:10px;overflow:hidden}
+button{font:500 16px system-ui,sans-serif;min-height:44px;cursor:pointer;border:2px solid var(--red);border-radius:10px;background:none;color:var(--red);padding:0 14px}
+.modes button{border:0;border-radius:0;padding:0 4px}
+button[aria-pressed=true],button.main{background:var(--red);color:var(--on)}
+#about{margin:14px 0;color:var(--soft);min-height:3em}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:4px 28px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 84px;align-items:center;column-gap:12px;border-top:1px solid var(--line);padding:8px 0 2px}
+.f input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:var(--red)}
+input[type=number]{font:16px system-ui,sans-serif;height:40px;width:84px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+.row label{display:flex;align-items:center;gap:8px;min-height:44px}
+input[type=color]{width:44px;height:44px;padding:2px;border:1px solid var(--line);border-radius:8px;background:none}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+#size{font-weight:500;margin:16px 0 0}#msg{color:var(--soft);margin:10px 0 0;min-height:1.5em}
+[hidden]{display:none!important}
+@media(min-width:900px){main{height:100%;grid-template-columns:380px minmax(0,1fr)}#stage{order:2;height:100%}#panel{overflow-y:auto;padding:28px 24px}}
+</style>
+<main>
+<div id="stage"></div>
+<section id="panel">
+<h1>Kirigami scale generator</h1>
+<div class="modes" role="group" aria-label="View">
+<button id="m-repeat" data-m="repeat">Repeat</button><button id="m-sheet" data-m="sheet">Cut sheet</button><button id="m-strips" data-m="strips">Print plate</button></div>
+<p id="about"></p>
+<div id="fields"></div>
+<div class="row" id="fillRow"><label><input type="checkbox" id="fill"> Fill the 255 × 255 mm plate</label></div>
+<div class="row" id="bridgeRow"><label><input type="checkbox" id="bridges"> Keep left-edge bridges</label></div>
+<div class="row"><label id="l-a"><input type="color" id="ca"> <span id="t-a">Odd rows</span></label><label id="l-b"><input type="color" id="cb"> Even rows</label><label><input type="color" id="cg"> Gaps</label></div>
+<p id="size"></p>
+<div class="row"><button class="main" id="stl">Download STL</button><button id="save">Download SVG</button><button id="copy">Copy SVG</button><button id="reset">Reset</button></div>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<!-- earcut 2.2.4, (c) Mapbox, ISC licence: turns outlines into triangles for the STL -->
+<script>!function(e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define([],e):("undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:this).earcut=e()}(function(){return function r(x,i,u){function f(n,e){if(!i[n]){if(!x[n]){var t="function"==typeof require&&require;if(!e&&t)return t(n,!0);if(o)return o(n,!0);throw(e=new Error("Cannot find module '"+n+"'")).code="MODULE_NOT_FOUND",e}t=i[n]={exports:{}},x[n][0].call(t.exports,function(e){return f(x[n][1][e]||e)},t,t.exports,r,x,i,u)}return i[n].exports}for(var o="function"==typeof require&&require,e=0;e<u.length;e++)f(u[e]);return f}({1:[function(e,n,t){"use strict";function r(e,n,t){t=t||2;var r,x,i,u,f,o=n&&n.length,v=o?n[0]*t:e.length,p=s(e,0,v,t,!0),y=[];if(p&&p.next!==p.prev){if(o&&(p=function(e,n,t,r){var x,i,u,f,o=[];for(x=0,i=n.length;x<i;x++)f=n[x]*r,u=x<i-1?n[x+1]*r:e.length,(f=s(e,f,u,r,!1))===f.next&&(f.steiner=!0),o.push(function(e){var n=e,t=e;for(;(n.x<t.x||n.x===t.x&&n.y<t.y)&&(t=n),n=n.next,n!==e;);return t}(f));for(o.sort(c),x=0;x<o.length;x++)t=function(e,n){var t=function(e,n){var t,r=n,x=e.x,i=e.y,u=-1/0;do{if(i<=r.y&&i>=r.next.y&&r.next.y!==r.y){var f=r.x+(i-r.y)*(r.next.x-r.x)/(r.next.y-r.y);if(f<=x&&u<f&&(u=f,t=r.x<r.next.x?r:r.next,f===x))return t}}while(r=r.next,r!==n);if(!t)return null;var o,v=t,p=t.x,y=t.y,a=1/0;r=t;for(;x>=r.x&&r.x>=p&&x!==r.x&&D(i<y?x:u,i,p,y,i<y?u:x,i,r.x,r.y)&&(o=Math.abs(i-r.y)/(x-r.x),_(r,e)&&(o<a||o===a&&(r.x>t.x||r.x===t.x&&function(e,n){return E(e.prev,e,n.prev)<0&&E(n.next,e,e.next)<0}(t,r)))&&(t=r,a=o)),r=r.next,r!==v;);return t}(e,n);if(!t)return n;n=j(t,e);return q(n,n.next),q(t,t.next)}(o[x],t);return t}(e,n,p,t)),e.length>80*t){for(var a=r=e[0],l=x=e[1],h=t;h<v;h+=t)(i=e[h])<a&&(a=i),(u=e[h+1])<l&&(l=u),r<i&&(r=i),x<u&&(x=u);f=0!==(f=Math.max(r-a,x-l))?32767/f:0}O(p,y,t,a,l,f,0)}return y}function s(e,n,t,r,x){var i,u;if(x===0<d(e,n,t,r))for(i=n;i<t;i+=r)u=f(i,e[i],e[i+1],u);else for(i=t-r;n<=i;i-=r)u=f(i,e[i],e[i+1],u);return u&&N(u,u.next)&&(C(u),u=u.next),u}function q(e,n){if(!e)return e;n=n||e;var t,r=e;do{if(t=!1,r.steiner||!N(r,r.next)&&0!==E(r.prev,r,r.next))r=r.next;else{if(C(r),(r=n=r.prev)===r.next)break;t=!0}}while(t||r!==n);return n}function O(e,n,t,r,x,i,u){if(e){if(!u&&i){for(var f=e,o=r,v=x,p=i,y=f;0===y.z&&(y.z=k(y.x,y.y,o,v,p)),y.prevZ=y.prev,y.nextZ=y.next,(y=y.next)!==f;);y.prevZ.nextZ=null,y.prevZ=null;var a,l,h,s,c,d,Z,g,w=y,M=1;do{for(l=w,c=w=null,d=0;l;){for(d++,h=l,a=Z=0;a<M&&(Z++,h=h.nextZ);a++);for(g=M;0<Z||0<g&&h;)0!==Z&&(0===g||!h||l.z<=h.z)?(l=(s=l).nextZ,Z--):(h=(s=h).nextZ,g--),c?c.nextZ=s:w=s,s.prevZ=c,c=s;l=h}}while(c.nextZ=null,M*=2,1<d)}for(var b,m,z=e;e.prev!==e.next;)if(b=e.prev,m=e.next,i?function(e,n,t,r){var x=e.prev,i=e,u=e.next;if(0<=E(x,i,u))return;var f=x.x,o=i.x,v=u.x,p=x.y,y=i.y,a=u.y,l=f<o?f<v?f:v:o<v?o:v,h=p<y?p<a?p:a:y<a?y:a,s=o<f?v<f?f:v:v<o?o:v,c=y<p?a<p?p:a:a<y?y:a,d=k(l,h,n,t,r),Z=k(s,c,n,t,r),g=e.prevZ,w=e.nextZ;for(;g&&g.z>=d&&w&&w.z<=Z;){if(g.x>=l&&g.x<=s&&g.y>=h&&g.y<=c&&g!==x&&g!==u&&D(f,p,o,y,v,a,g.x,g.y)&&0<=E(g.prev,g,g.next))return;if(g=g.prevZ,w.x>=l&&w.x<=s&&w.y>=h&&w.y<=c&&w!==x&&w!==u&&D(f,p,o,y,v,a,w.x,w.y)&&0<=E(w.prev,w,w.next))return;w=w.nextZ}for(;g&&g.z>=d;){if(g.x>=l&&g.x<=s&&g.y>=h&&g.y<=c&&g!==x&&g!==u&&D(f,p,o,y,v,a,g.x,g.y)&&0<=E(g.prev,g,g.next))return;g=g.prevZ}for(;w&&w.z<=Z;){if(w.x>=l&&w.x<=s&&w.y>=h&&w.y<=c&&w!==x&&w!==u&&D(f,p,o,y,v,a,w.x,w.y)&&0<=E(w.prev,w,w.next))return;w=w.nextZ}return 1}(e,r,x,i):function(e){var n=e.prev,t=e,e=e.next;if(0<=E(n,t,e))return;var r=n.x,x=t.x,i=e.x,u=n.y,f=t.y,o=e.y,v=r<x?r<i?r:i:x<i?x:i,p=u<f?u<o?u:o:f<o?f:o,y=x<r?i<r?r:i:i<x?x:i,a=f<u?o<u?u:o:o<f?f:o,l=e.next;for(;l!==n;){if(l.x>=v&&l.x<=y&&l.y>=p&&l.y<=a&&D(r,u,x,f,i,o,l.x,l.y)&&0<=E(l.prev,l,l.next))return;l=l.next}return 1}(e))n.push(b.i/t|0),n.push(e.i/t|0),n.push(m.i/t|0),C(e),e=m.next,z=m.next;else if((e=m)===z){u?1===u?O(e=function(e,n,t){var r=e;do{var x=r.prev,i=r.next.next}while(!N(x,i)&&U(x,r,r.next,i)&&_(x,i)&&_(i,x)&&(n.push(x.i/t|0),n.push(r.i/t|0),n.push(i.i/t|0),C(r),C(r.next),r=e=i),r=r.next,r!==e);return q(r)}(q(e),n,t),n,t,r,x,i,2):2===u&&function(e,n,t,r,x,i){var u=e;do{for(var f,o=u.next.next;o!==u.prev;){if(u.i!==o.i&&function(e,n){return e.next.i!==n.i&&e.prev.i!==n.i&&!function(e,n){var t=e;do{if(t.i!==e.i&&t.next.i!==e.i&&t.i!==n.i&&t.next.i!==n.i&&U(t,t.next,e,n))return 1}while(t=t.next,t!==e);return}(e,n)&&(_(e,n)&&_(n,e)&&function(e,n){var t=e,r=!1,x=(e.x+n.x)/2,i=(e.y+n.y)/2;for(;t.y>i!=t.next.y>i&&t.next.y!==t.y&&x<(t.next.x-t.x)*(i-t.y)/(t.next.y-t.y)+t.x&&(r=!r),t=t.next,t!==e;);return r}(e,n)&&(E(e.prev,e,n.prev)||E(e,n.prev,n))||N(e,n)&&0<E(e.prev,e,e.next)&&0<E(n.prev,n,n.next))}(u,o))return f=j(u,o),u=q(u,u.next),f=q(f,f.next),O(u,n,t,r,x,i,0),O(f,n,t,r,x,i,0);o=o.next}}while(u=u.next,u!==e)}(e,n,t,r,x,i):O(q(e),n,t,r,x,i,1);break}}}function c(e,n){return e.x-n.x}function k(e,n,t,r,x){return(e=1431655765&((e=858993459&((e=252645135&((e=16711935&((e=(e-t)*x|0)|e<<8))|e<<4))|e<<2))|e<<1))|(n=1431655765&((n=858993459&((n=252645135&((n=16711935&((n=(n-r)*x|0)|n<<8))|n<<4))|n<<2))|n<<1))<<1}function D(e,n,t,r,x,i,u,f){return(e-u)*(i-f)<=(x-u)*(n-f)&&(t-u)*(n-f)<=(e-u)*(r-f)&&(x-u)*(r-f)<=(t-u)*(i-f)}function E(e,n,t){return(n.y-e.y)*(t.x-n.x)-(n.x-e.x)*(t.y-n.y)}function N(e,n){return e.x===n.x&&e.y===n.y}function U(e,n,t,r){var x=v(E(e,n,t)),i=v(E(e,n,r)),u=v(E(t,r,e)),f=v(E(t,r,n));return x!==i&&u!==f||(0===x&&o(e,t,n)||(0===i&&o(e,r,n)||(0===u&&o(t,e,r)||!(0!==f||!o(t,n,r)))))}function o(e,n,t){return n.x<=Math.max(e.x,t.x)&&n.x>=Math.min(e.x,t.x)&&n.y<=Math.max(e.y,t.y)&&n.y>=Math.min(e.y,t.y)}function v(e){return 0<e?1:e<0?-1:0}function _(e,n){return E(e.prev,e,e.next)<0?0<=E(e,n,e.next)&&0<=E(e,e.prev,n):E(e,n,e.prev)<0||E(e,e.next,n)<0}function j(e,n){var t=new u(e.i,e.x,e.y),r=new u(n.i,n.x,n.y),x=e.next,i=n.prev;return(e.next=n).prev=e,(t.next=x).prev=t,(r.next=t).prev=r,(i.next=r).prev=i,r}function f(e,n,t,r){e=new u(e,n,t);return r?(e.next=r.next,(e.prev=r).next.prev=e,r.next=e):(e.prev=e).next=e,e}function C(e){e.next.prev=e.prev,e.prev.next=e.next,e.prevZ&&(e.prevZ.nextZ=e.nextZ),e.nextZ&&(e.nextZ.prevZ=e.prevZ)}function u(e,n,t){this.i=e,this.x=n,this.y=t,this.prev=null,this.next=null,this.z=0,this.prevZ=null,this.nextZ=null,this.steiner=!1}function d(e,n,t,r){for(var x=0,i=n,u=t-r;i<t;i+=r)x+=(e[u]-e[i])*(e[i+1]+e[u+1]),u=i;return x}n.exports=r,(n.exports.default=r).deviation=function(e,n,t,r){var x=n&&n.length,i=x?n[0]*t:e.length,u=Math.abs(d(e,0,i,t));if(x)for(var f=0,o=n.length;f<o;f++){var v=n[f]*t,p=f<o-1?n[f+1]*t:e.length;u-=Math.abs(d(e,v,p,t))}for(var y=0,f=0;f<r.length;f+=3){var a=r[f]*t,l=r[f+1]*t,h=r[f+2]*t;y+=Math.abs((e[a]-e[h])*(e[1+l]-e[1+a])-(e[a]-e[l])*(e[1+h]-e[1+a]))}return 0===u&&0===y?0:Math.abs((y-u)/u)},r.flatten=function(e){for(var n=e[0][0].length,t={vertices:[],holes:[],dimensions:n},r=0,x=0;x<e.length;x++){for(var i=0;i<e[x].length;i++)for(var u=0;u<n;u++)t.vertices.push(e[x][i][u]);0<x&&(r+=e[x-1].length,t.holes.push(r))}return t}},{}]},{},[1])(1)});</script>
+<script>
+{
+const $=i=>document.getElementById(i), n=v=>+v.toFixed(3);
+// key, label, min, max, step, views it applies to
+const F=[
+ ['width','Scale width',8,30,.5],
+ ['gap','Gap between scales (neck width)',2,10,.1],
+ ['straight','Straight side length',2,16,.1],
+ ['slit','Slit depth beside each scale',1,16,.1],
+ ['web','Solid band above the slits',1.5,10,.1],
+ ['cut','Cut width',.1,1.2,.05],
+ ['cols','Scales across',2,24,1],
+ ['rows','Rows',1,20,1,'sheet strips'],
+ ['thick','Thickness (STL)',.2,3,.1,'strips'],
+ ['apart','Pull rows apart',0,30,.5,'strips']];
+// Values from kirigami2.scad. web = row_pitch - straight - radius
+const D={width:16,gap:4,straight:7,slit:4.5,web:3,cut:.8,cols:12,rows:13,apart:0,thick:.4,fill:true,bridges:true,ca:'#e2505a',cb:'#c5303d',cg:'#e6d9c3',mode:'strips'};
+const MAX=255; // largest print, mm
+const KEY='kirigami-scales-2';
+let s={...D};
+try{
+ const now=localStorage.getItem(KEY),old=JSON.parse(localStorage.getItem('kirigami-scales')||'{}');
+ for(const k of['cols','rows','apart','mode'])delete old[k]; // first version's layout; keep its shape and colours
+ s={...D,...(now?JSON.parse(now):old)};
+}catch{}
+
+const SIDE=3.8, TOP=2.7;               // sheet margins from the model
+const geo=()=>{const R=s.width/2,S=s.straight;return{R,S,g:s.gap,P:s.width+s.gap,V:S+R+s.web,C:Math.min(s.slit,S-s.cut/2),k:s.cut}};
+
+// One closed strip. y=0 is the root of the slits; xs are scale centres.
+// The concave top is the row above's round bottom; the neck is that row's gap.
+function strip(xs,end){
+ const {R,S,P,V,C,k}=geo(),h=k/2,a=R-h,b=R+h,cy=S-V,nt=C-V+h,cb=C-h;
+ const x0=xs[0],xn=xs[xs.length-1],xl=x0-R-end,xr=xn+R+end;
+ const yl=cy+Math.sqrt(b*b-(xl-x0+P/2)**2), A=(r,f,x,y)=>`A${n(r)} ${n(r)} 0 0 ${f} ${n(x)} ${n(y)}`;
+ let d=`M${n(xl)} ${n(yl)}`;
+ for(const x of xs)d+=A(b,0,x-P/2+b,cy)+`V${n(nt)}H${n(x+P/2-b)}V${n(cy)}`;
+ d+=A(b,0,xr,yl)+`V${n(cb)}`;
+ for(const x of [...xs].reverse())d+=`H${n(x+b)}V0H${n(x+a)}V${n(S)}`+A(a,1,x-a,S)+`V0H${n(x-b)}V${n(cb)}`;
+ return d+`H${n(xl)}Z`;
+}
+const P=(d,fill,y=0)=>`<path transform="translate(0 ${n(y)})" d="${d}" fill="${fill}"/>`;
+const range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i);
+
+function repeat(w,h){
+ const {P:p,V,S,C}=geo(),end=Math.min(SIDE,s.gap),c=Math.ceil(w/p)+2;let o='';
+ for(let r=-1;(r-1)*V<h+V;r++){const odd=((r%2)+2)%2;
+  o+=P(strip(range(-2,c).map(i=>i*p+p/2+odd*p/2),end),odd?s.cb:s.ca,r*V)}
+ return o;
+}
+function sheet(){
+ const {R,S,P:p,V,C,k}=geo(),W=2*SIDE+(s.cols-1)*p+s.width,last=s.rows-1;
+ const cx=r=>range(0,s.cols-r%2).map(c=>SIDE+R+c*p+(r%2)*p/2), y=r=>TOP+r*V;
+ const Y=y(last);
+ let out=`M0 0H${n(W)}V${n(Y+C)}`;
+ for(const x of cx(last).reverse())out+=`H${n(x+R)}V${n(Y+S)}A${R} ${R} 0 0 1 ${n(x-R)} ${n(Y+S)}V${n(Y+C)}`;
+ out+='H0Z';
+ let cut='';
+ for(const r of range(0,s.rows)){const xs=cx(r),t=y(r),b=n(t+C);
+  if(r===last){for(const x of xs)cut+=`M${n(x-R)} ${n(t)}V${b}M${n(x+R)} ${n(t)}V${b}`;continue}
+  if(!(s.bridges&&r%2===0))cut+=`M0 ${b}H${n(xs[0]-R)}`;
+  xs.forEach((x,i)=>{
+   cut+=`M${n(x-R)} ${n(t)}V${n(t+S)}A${R} ${R} 0 0 0 ${n(x+R)} ${n(t+S)}V${n(t)}`;
+   cut+=`M${n(x+R)} ${b}H${n(i<xs.length-1?xs[i+1]-R:W)}`});
+ }
+ return{out,cut,W,H:Y+S+R};
+}
+// Every row is a whole strip: full necks, full rounds, and an end tab that stops
+// on the cut line where the next scale would begin, so nothing needs trimming.
+function strips(){
+ const {R,S,P:p,V,C,k,g}=geo(),h=k/2,end=g-h,st=V+s.apart;
+ const list=range(0,s.rows).map(r=>({d:strip(range(0,s.cols-r%2).map(c=>end+R+c*p+(r%2)*p/2),end),y:V-C-h+r*st,odd:r%2}));
+ return{list,o:list.map(q=>P(q.d,q.odd?s.cb:s.ca,q.y)).join(''),W:2*end+s.cols*p-g,H:V-C+(s.rows-1)*st+S+R-k};
+}
+// Most scales and rows that stay inside MAX in the current view
+function limits(){
+ const keep=[s.cols,s.rows];s.cols=s.rows=1;const q=s.mode==='sheet'?sheet():strips(),{P:p,V}=geo();[s.cols,s.rows]=keep;
+ const st=V+(s.mode==='sheet'?0:s.apart),fit=(a,b)=>Math.max(1,1+Math.floor((MAX-a)/b+1e-9));
+ return[Math.max(2,fit(q.W,p)),fit(q.H,st)];
+}
+// Path (M H V A Z, absolute) to points
+function points(d){
+ const out=[];let x=0,y=0;
+ for(const [,c,a] of d.matchAll(/([MHVA])([^MHVAZ]*)/g)){
+  const v=a.trim().split(/\s+/).map(Number);
+  if(c==='A'){
+   const [r,,,,f,X,Y]=v,dx=X-x,dy=Y-y,L=Math.hypot(dx,dy),q=Math.sqrt(Math.max(0,r*r-L*L/4))*(f?1:-1);
+   const cx=(x+X)/2-dy/L*q,cy=(y+Y)/2+dx/L*q,a0=Math.atan2(y-cy,x-cx);let da=Math.atan2(Y-cy,X-cx)-a0;
+   if(f&&da<0)da+=2*Math.PI;if(!f&&da>0)da-=2*Math.PI;
+   const m=Math.max(2,Math.ceil(Math.abs(da)/(Math.PI/48)));
+   for(let i=1;i<m;i++)out.push([cx+r*Math.cos(a0+da*i/m),cy+r*Math.sin(a0+da*i/m)]);
+   x=X;y=Y;
+  }else if(c==='M')[x,y]=v;else if(c==='H')x=v[0];else y=v[0];
+  out.push([x,y]);
+ }
+ return out.filter((p,i)=>{const q=out[(i+1)%out.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>1e-4});
+}
+function stl(){
+ const q=strips(),T=s.thick,tri=[];
+ for(const {d,y} of q.list){
+  let p=points(d).map(([a,b])=>[a,q.H-(b+y)]);
+  if(p.reduce((t,[a,b],i)=>{const [c,e]=p[(i+1)%p.length];return t+a*e-c*b},0)<0)p.reverse();
+  const ix=earcut(p.flat());
+  for(let i=0;i<ix.length;i+=3){
+   let [a,b,c]=[p[ix[i]],p[ix[i+1]],p[ix[i+2]]];
+   if((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])<0)[b,c]=[c,b];
+   tri.push([[...a,T],[...b,T],[...c,T]],[[...a,0],[...c,0],[...b,0]]);
+  }
+  p.forEach((a,i)=>{const b=p[(i+1)%p.length];tri.push([[...a,0],[...b,0],[...b,T]],[[...a,0],[...b,T],[...a,T]])});
+ }
+ const buf=new ArrayBuffer(84+50*tri.length),w=new DataView(buf);w.setUint32(80,tri.length,true);
+ tri.forEach((t,i)=>{const o=84+50*i,[a,b,c]=t,u=b.map((v,j)=>v-a[j]),v=c.map((z,j)=>z-a[j]);
+  const m=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...m)||1;
+  [...m.map(z=>z/l),...a,...b,...c].forEach((z,j)=>w.setFloat32(o+4*j,z,true))});
+ return buf;
+}
+const wrap=(x,y,w,h,body,size='')=>`<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="${[x,y,w,h].map(n).join(' ')}">${body}</svg>`;
+const mm=(w,h)=>`width="${n(w)}mm" height="${n(h)}mm"`;
+
+function exportSVG(){
+ const {P:p,V}=geo();
+ if(s.mode==='repeat')return wrap(0,0,p,2*V,repeat(p,2*V),mm(p,2*V));
+ if(s.mode==='sheet'){const q=sheet();return wrap(-1,-1,q.W+2,q.H+2,`<g fill="none" stroke="#f00" stroke-width="0.1"><path d="${q.cut}"/><path d="${q.out}"/></g>`,mm(q.W+2,q.H+2))}
+ const q=strips();return wrap(0,0,q.W,q.H,q.o,mm(q.W,q.H));
+}
+const ABOUT={
+ repeat:'The scales continue past every edge. The SVG is one seamless tile, two rows tall.',
+ sheet:'The flat sheet from the model. The SVG has cut lines only, at real size in millimetres.',
+ strips:'Whole strips, nested, with nothing to trim. The square is the 255 mm limit.'};
+
+$('fields').innerHTML=F.map(([k,l,a,b,st])=>`<div class="f" id="f-${k}"><label for="${k}">${l}</label><input type="number" id="${k}-n" aria-label="${l}, exact value" min="${a}" max="${b}" step="${st}"><input type="range" id="${k}" min="${a}" max="${b}" step="${st}"></div>`).join('');
+
+function draw(){
+ const st=$('stage'),{P:p,V}=geo(),m=s.mode;let svg,dim;
+ let lim=[24,20];
+ if(m!=='repeat'){lim=limits();[s.cols,s.rows]=s.fill?lim:[Math.min(s.cols,lim[0]),Math.min(s.rows,lim[1])]}
+ for(const i of[0,1])for(const e of['','-n'])$(['cols','rows'][i]+e).max=lim[i];
+ st.style.setProperty('--gap',s.cg);
+ if(m==='repeat'){const w=s.cols*p,h=w*(st.clientHeight/st.clientWidth||.6);svg=wrap(0,0,w,h,repeat(w,h));dim=`Tile ${n(p)} × ${n(2*V)} mm`}
+ else{
+  let q,body;
+  if(m==='sheet'){q=sheet();body=`<path d="${q.out}" fill="${s.ca}"/><path d="${q.cut}" fill="none" stroke="${s.cg}" stroke-width="${s.cut}"/>`}
+  else{q=strips();body=q.o}
+  const x=(q.W-MAX)/2,y=(q.H-MAX)/2,pad=6;
+  svg=wrap(x-pad,y-pad,MAX+2*pad,MAX+2*pad,`<rect x="${n(x)}" y="${n(y)}" width="${MAX}" height="${MAX}" fill="none" stroke="#2b1214" stroke-opacity=".55" stroke-width=".6"/>`+body);const odd=Math.floor(s.rows/2);dim=m==='sheet'?`Sheet ${n(q.W)} × ${n(q.H)} mm`:`${n(q.W)} × ${n(q.H)} mm, ${s.rows-odd} strips of ${s.cols}`+(odd?` and ${odd} of ${s.cols-1}`:'')}
+ st.innerHTML=svg;st.firstChild.setAttribute('role','img');st.firstChild.setAttribute('aria-label','Scale pattern, '+m+' view');
+ $('size').textContent=`${dim}, scale pitch ${n(p)} mm, row pitch ${n(V)} mm`;
+ $('about').textContent=ABOUT[m];
+ for(const b of document.querySelectorAll('.modes button'))b.setAttribute('aria-pressed',b.dataset.m===m);
+ for(const [k,,,,,v] of F){$('f-'+k).hidden=!!v&&!v.includes(m);$(k).value=s[k];if(document.activeElement!==$(k+'-n'))$(k+'-n').value=s[k]}
+ $('fillRow').hidden=m==='repeat';$('fill').checked=s.fill;$('stl').hidden=m!=='strips';
+ $('bridgeRow').hidden=m!=='sheet';$('bridges').checked=s.bridges;
+ $('l-b').hidden=m==='sheet';$('t-a').textContent=m==='sheet'?'Sheet':'Odd rows';
+ for(const c of['ca','cb','cg'])$(c).value=s[c];
+ try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}
+}
+function set(k,v){
+ const f=F.find(f=>f[0]===k);if(!isFinite(v))return;
+ s[k]=n(Math.min(f[3],Math.max(f[2],v)));if(f[4]===1)s[k]=Math.round(s[k]);
+ if(k==='straight'&&s.slit>s.straight)s.slit=Math.max(1,s.straight); // slits can't outrun the straight side
+ if(k==='slit'&&s.slit>s.straight)s.slit=s.straight;
+ if((k==='cols'||k==='rows')&&s.mode!=='repeat')s.fill=false;
+ $('msg').textContent='';draw();
+}
+for(const [k] of F){
+ $(k).addEventListener('input',e=>set(k,+e.target.value));
+ $(k+'-n').addEventListener('input',e=>{if(e.target.value!=='')set(k,+e.target.value)});
+ $(k+'-n').addEventListener('blur',()=>setTimeout(draw));
+}
+for(const c of['ca','cb','cg'])$(c).addEventListener('input',e=>{s[c]=e.target.value;draw()});
+$('fill').addEventListener('change',e=>{s.fill=e.target.checked;draw()});
+$('bridges').addEventListener('change',e=>{s.bridges=e.target.checked;draw()});
+for(const b of document.querySelectorAll('.modes button'))b.addEventListener('click',()=>{s.mode=b.dataset.m;$('msg').textContent='';draw()});
+$('reset').addEventListener('click',()=>{s={...D,mode:s.mode};draw();$('msg').textContent='Back to the kirigami2.scad values.'});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(exportSVG());$('msg').textContent='SVG copied. Paste it into a text file ending in .svg.'}catch{$('msg').textContent='The browser blocked copying. Use Download SVG instead.'}});
+const ro=new ResizeObserver(draw);ro.observe($('stage'));
+draw();
+function download(name,data,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+$('stl').addEventListener('click',()=>download('scale-strips.stl',stl(),'model/stl'));
+$('save').addEventListener('click',()=>download(`scales-${s.mode}.svg`,exportSVG(),'image/svg+xml'));
+}
+</script>
+</body></html>

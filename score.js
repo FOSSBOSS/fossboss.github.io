@@ -15,6 +15,8 @@ let active = 0, strokes = [], drawing = null, pointer = null;
 let tool = document.querySelector('[name=tool]:checked').value;
 // press: a pointer that is down but may still turn out to be a tap rather than a drag.
 let selectedStroke = null, press = null, dragMode = null, dragStart, originalPoints, endpointIndex, reach = 12;
+const past = [];  // the score before each change, for Undo
+let clip = null;  // the line last cut or copied
 let seconds = 8, audio, source, origin = 0;
 let w = 0, h = 0, ratio = 1;
 let cursor = [0, .5], heldArrow = null, keyStroke = null;
@@ -26,15 +28,24 @@ function pick(i) {
   active = i;
   [...$('brushes').children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
 }
-brushes.forEach((brush, i) => {
-  const b = document.createElement('button');
-  b.className = 'brush';
-  b.style.setProperty('--ink', brush.color);
-  b.innerHTML = '<b></b>' + brush.name;
-  b.onclick = () => pick(i);
-  $('brushes').append(b);
-});
-pick(0);
+function showBrushes() {
+  const row = $('brushes');
+  brushes.forEach((brush, i) => {
+    let b = row.children[i];
+    if (!b) {
+      b = document.createElement('button');
+      b.className = 'brush';
+      b.append(document.createElement('b'), '');
+      b.onclick = () => pick(i);
+      row.append(b);
+    }
+    b.style.setProperty('--ink', brush.color);
+    b.lastChild.data = brush.name;
+  });
+  while (row.children.length > brushes.length) row.lastChild.remove();
+  pick(active);
+}
+showBrushes();
 
 function phase() {
   return source ? ((audio.currentTime - origin) % seconds + seconds) % seconds / seconds : 0;
@@ -87,7 +98,7 @@ function render() {
   if (source) line(left + p * dx, topY, left + p * dx, h - bottom, '#dcff94', 2);
   $('clock').textContent = (p * seconds).toFixed(1) + ' / ' + seconds + ' s';
   $('hint').hidden = strokes.length > 0 || document.activeElement === canvas;
-  $('undo').disabled = $('clear').disabled = !strokes.length;
+  $('undo').disabled = !past.length; $('clear').disabled = !strokes.length;
 }
 
 new ResizeObserver(() => {
@@ -146,10 +157,10 @@ canvas.onpointerdown = e => {
 };
 function beginDrag() {
   if (press.mode) {
-    dragMode = press.mode; dragStart = press.at;
+    remember(); dragMode = press.mode; dragStart = press.at;
     originalPoints = selectedStroke.points.map(p => [...p]);
   } else if (tool !== 'edit') {
-    selectedStroke = null;
+    selectedStroke = null; remember();
     drawing = {ink: active, points: tool === 'line' ? [press.at, press.at] : [press.at]};
     strokes.push(drawing);
   }
@@ -161,8 +172,7 @@ canvas.onpointermove = e => {
   if (press) { if (pointDistance(press.at, cursor) < press.slop) return; beginDrag(); }
   let dx = cursor[0] - (dragStart?.[0] ?? 0), dy = cursor[1] - (dragStart?.[1] ?? 0);
   if (dragMode === 'endpoint') {
-    const [x, y] = originalPoints[endpointIndex];
-    selectedStroke.points[endpointIndex] = [clamp(x + dx), clamp(y + dy)];
+    selectedStroke.points = originalPoints.map(([x, y], i) => i === endpointIndex ? [clamp(x + dx), clamp(y + dy)] : [x, y]);
   } else if (dragMode === 'move') {
     for (const [x, y] of originalPoints) { dx = Math.max(-x, Math.min(1 - x, dx)); dy = Math.max(-y, Math.min(1 - y, dy)); }
     selectedStroke.points = originalPoints.map(([x, y]) => [x + dx, y + dy]);
@@ -174,7 +184,7 @@ function tap() {
   if (press.mode) selectedStroke = null;             // tap the selected line again: let go
   else if (press.hit) selectedStroke = press.hit;    // tap a line: select it
   else if (selectedStroke) selectedStroke = null;    // tap empty space: let go
-  else if (tool !== 'edit') strokes.push({ink: active, points: [press.at]});  // nothing selected: a dot
+  else if (tool !== 'edit') { remember(); strokes.push({ink: active, points: [press.at]}); }  // nothing selected: a dot
 }
 function finish(e) {
   if (pointer !== e.pointerId) return;
@@ -184,7 +194,7 @@ function finish(e) {
   if (changed) updateSound();
   render();
 }
-$('delete').onclick=()=>{if(!selectedStroke)return; strokes=strokes.filter(s=>s!==selectedStroke); selectedStroke=null; updateSound();render();};
+$('delete').onclick=()=>{if(!selectedStroke)return; remember(); strokes=strokes.filter(s=>s!==selectedStroke); selectedStroke=null; updateSound();render();};
 canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = finish;
 function finishArrow() {
   if (keyStroke) updateSound();
@@ -210,7 +220,7 @@ canvas.onkeydown = e => {
     const nextX = clamp(x + (e.key === 'ArrowRight' ? 1 : -1) / 64);
     if (nextX === x) return;
     if (!keyStroke) {
-      heldArrow = e.key;
+      heldArrow = e.key; remember();
       keyStroke = {ink: active, points: [cursor]}; strokes.push(keyStroke);
     }
     cursor = [nextX, y]; keyStroke.points[1] = cursor;
@@ -227,16 +237,18 @@ function makeBuffer() {
     if (points.length > 1 && points[0][0] > points.at(-1)[0]) points = points.slice().reverse();
     const first = Math.min(out.length - 1, Math.round(points[0][0] * out.length));
     const end = Math.min(out.length, Math.max(first + 960, Math.round(points.at(-1)[0] * out.length)));
+    const wave = brushes[ink].sound && waveVoice(brushes[ink].sound, rate);
     let j = 0, angle = 0;
     for (let k = first; k < end; k++) {
       const x = k / out.length;
       while (j + 1 < points.length && points[j + 1][0] <= x) j++;
       const [x0, y0] = points[j], [x1, y1] = points[j + 1] || points[j];
       const hz = freq(y0 + (y1 - y0) * (x1 > x0 ? clamp((x - x0) / (x1 - x0)) : 0));
+      const envelope = Math.min(1, (k - first) / 120, (end - k) / 180);
+      if (wave) { out[k] += .20 * envelope * wave(hz, (k - first) / (end - first)); continue; }
       const t = (k - first) / rate, slow = Math.sin(tau * 5 * t);
       const fm = ink === 2 ? 4 * slow : ink === 3 ? 180 * Math.sin(tau * 110 * t) : 0;
       angle += tau * (hz + fm) / rate;
-      const envelope = Math.min(1, (k - first) / 120, (end - k) / 180);
       out[k] += .20 * envelope * Math.sin(angle) * (ink === 1 ? .65 + .35 * slow : 1);
     }
   }
@@ -280,11 +292,50 @@ $('duration').oninput = e => {
   if (source) start(p);
   render();
 };
-function edit(clear) {
-  finishArrow(); pointer = null; drawing = null;
-  selectedStroke = null; dragMode = null; press = null;
-  if (clear) strokes = []; else strokes.pop();
-  updateSound(); render();
+
+// Call before every change to the lines. A finished line's points are replaced,
+// never altered, so these copies can share them. They hold the brush itself, as
+// removing a color renumbers the rest. Opening a score also passes the loop length.
+function remember(length) {
+  past.push({lines: strokes.map(s => ({brush: brushes[s.ink], points: s.points})), chosen: strokes.indexOf(selectedStroke), length});
+  if (past.length > 200) past.shift();
 }
-$('undo').onclick = () => edit(false);
-$('clear').onclick = () => edit(true);
+function letGo() { finishArrow(); pointer = null; drawing = null; selectedStroke = null; dragMode = null; press = null; }
+$('undo').onclick = () => {
+  letGo();
+  const {lines, chosen, length} = past.pop();
+  strokes = lines.map(({brush, points}) => ({ink: inkOf(brush), points}));
+  selectedStroke = strokes[chosen] ?? null;
+  if (length) { seconds = length; $('duration').value = length; $('length').value = length + ' s'; }
+  updateSound(); render();
+};
+$('clear').onclick = () => { letGo(); remember(); strokes = []; updateSound(); render(); };
+
+function copyLine(cut) { clip = {brush: brushes[selectedStroke.ink], points: selectedStroke.points, cut}; }
+// A cut line goes back where it was. A copy goes right after the line before it, at
+// the same pitch, so pasting again repeats it. With no time left, it steps in pitch.
+function pasteLine() {
+  const xs = clip.points.map(p => p[0]), ys = clip.points.map(p => p[1]), end = Math.max(...xs);
+  let dx = 0, dy = 0;
+  if (!clip.cut) {
+    dx = Math.min(1 - end, Math.max(1 / 64, end - Math.min(...xs)));
+    if (dx < 1 / 256) { dy = 1 / (12 * Math.abs(octaves)); if (Math.max(...ys) + dy > 1) dy = -Math.min(dy, Math.min(...ys)); }
+  }
+  const points = clip.points.map(([x, y]) => [x + dx, y + dy]);
+  remember();
+  selectedStroke = {ink: inkOf(clip.brush), points}; strokes.push(selectedStroke);
+  clip = {brush: clip.brush, points};
+  updateSound(); render(); syncWave();
+}
+// Edit shortcuts. Cmd does the same on a Mac.
+document.addEventListener('keydown', e => {
+  if (tool !== 'edit' || pointer !== null || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+  if ($('wave').contains(e.target)) return;
+  const key = e.key.toLowerCase();
+  if (key === 'z') $('undo').click();
+  else if (key === 'v' && clip) pasteLine();
+  else if (key === 'x' && selectedStroke) { copyLine(true); $('delete').click(); }
+  else if (key === 'c' && selectedStroke) { copyLine(); return; }  // text selected on the page still copies
+  else return;
+  e.preventDefault();
+});

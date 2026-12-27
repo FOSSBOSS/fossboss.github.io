@@ -9,6 +9,7 @@ function exportSVG(){
     for(const [k,v] of Object.entries({points:pts.map(([x,y])=>`${x*1000},${y*600}`).join(' '),stroke:brushes[s.ink].color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'})) e.setAttribute(k,v);
     svg.append(e);
   }
+  if(strokes.some(s=>brushes[s.ink].sound))svg.setAttribute('data-sounds',writeSounds());
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
   const a=document.createElement('a');a.href=url;a.download='score.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -60,8 +61,6 @@ function importSVG(text){
     const inverse=temp.getCTM().inverse();
     for(const {source,e,colors} of entries){
       const color=colors.stroke!=='none'?colors.stroke:colors.fill;if(color==='none')continue;
-      // An editor may change the stroke while leaving legacy data-ink untouched.
-      const ink = nearestBrush(color);
       const matrix=inverse.multiply(e.getCTM());
       const norm=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(matrix);return [clamp((p.x-vx)/vw),clamp((p.y-vy)/vh)];};
       const points=[];
@@ -74,12 +73,16 @@ function importSVG(text){
         const n=Math.min(2000,Math.max(16,Math.ceil(len/Math.max(vw,vh)*1000)));
         for(let i=0;i<=n;i++){const p=e.getPointAtLength(len*i/n);points.push(norm(p.x,p.y));}
       }
-      if(points.length&&points.every(p=>p.every(Number.isFinite)))imported.push({ink,points});
+      if(points.length&&points.every(p=>p.every(Number.isFinite)))imported.push({color,points});
     }
   }finally{temp.remove();}
   if(!imported.length)throw Error('No supported SVG geometry found');
   finishArrow();if(pointer!==null)finish({pointerId:pointer});
-  const phaseBefore=phase();selectedStroke=null;drawing=null;strokes=imported;
+  if(strokes.length||past.length)remember(seconds);
+  addSounds(readSounds(root.getAttribute('data-sounds')));
+  const phaseBefore=phase();selectedStroke=null;drawing=null;
+  // An editor may change the stroke while leaving legacy data-ink untouched.
+  strokes=imported.map(({color,points})=>({ink:nearestBrush(color),points}));
   // Fixed-range scores always use the active frequency mapping.
   if (typeof validRange === 'function' && typeof setRange === 'function') {
     const lo = Number(root.getAttribute('data-min-hz')), hi = Number(root.getAttribute('data-max-hz'));

@@ -1,42 +1,46 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
- <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
- <title>Directory Tree</title>
- <style type="text/css">
-  BODY { font-family : monospace, sans-serif;  color: black;}
-  P { font-family : monospace, sans-serif; color: black; margin:0px; padding: 0px;}
-  A:visited { text-decoration : none; margin : 0px; padding : 0px;}
-  A:link    { text-decoration : none; margin : 0px; padding : 0px;}
-  A:hover   { text-decoration: underline; background-color : yellow; margin : 0px; padding : 0px;}
-  A:active  { margin : 0px; padding : 0px;}
-  .VERSION { font-size: small; font-family : arial, sans-serif; }
-  .NORM  { color: black;  }
-  .FIFO  { color: purple; }
-  .CHAR  { color: yellow; }
-  .DIR   { color: blue;   }
-  .BLOCK { color: yellow; }
-  .LINK  { color: aqua;   }
-  .SOCK  { color: fuchsia;}
-  .EXEC  { color: green;  }
- </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SketchyScore songs</title>
+  <style>
+    body { max-width: 760px; margin: 0 auto; padding: 16px; background: #151619; color: #eff0ee; font: 16px/1.5 "DM Sans", system-ui, sans-serif; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; }
+    h2 { margin-top: 36px; }
+    a { color: #d3f58b; }
+    code { font-size: 14px; overflow-wrap: anywhere; }
+    .songs { list-style: none; padding: 0; }
+    .songs a { display: block; padding: 11px 13px; margin-bottom: 6px; background: #212327; border: 1px solid #45464b; border-radius: 7px; text-decoration: none; }
+  </style>
 </head>
 <body>
-	<h1>Directory Tree</h1><p>
-	<a href="./">.</a><br>
-	├── <a href="./carol-of-the-bells.svg">carol-of-the-bells.svg</a><br>
-	├── <a href="./deck-the-halls.svg">deck-the-halls.svg</a><br>
-	├── <a href="./happy_birthday.svg">happy_birthday.svg</a><br>
-	├── <a href="./index.html">index.html</a><br>
-	├── <a href="./jingle-bells-runaway-sleigh.svg">jingle-bells-runaway-sleigh.svg</a><br>
-	├── <a href="./jingle-bells.svg">jingle-bells.svg</a><br>
-	├── <a href="./power-pop-riff.svg">power-pop-riff.svg</a><br>
-	├── <a href="./readme.md">readme.md</a><br>
-	├── <a href="./russian-dance.svg">russian-dance.svg</a><br>
-	└── <a href="./surf-rock-riff.svg">surf-rock-riff.svg</a><br>
-<br><br><p>
-
-</p>
-	<hr>
+  <h1>SketchyScore songs</h1>
+  <p><a href="https://fossboss.github.io/">Open a blank score</a></p>
+  <ul class="songs">
+    <li><a href="https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg">Carol of the bells</a></li>
+    <li><a href="https://fossboss.github.io/?songs%2Fdeck-the-halls.svg">Deck the halls</a></li>
+    <li><a href="https://fossboss.github.io/?songs%2Fhappy_birthday.svg">Happy birthday</a></li>
+    <li><a href="https://fossboss.github.io/?songs%2Fjingle-bells-runaway-sleigh.svg">Jingle bells runaway sleigh</a></li>
+    <li><a href="https://fossboss.github.io/?songs%2Fjingle-bells.svg">Jingle bells</a></li>
+    <li><a href="https://fossboss.github.io/?songs%2Fmost_wonderful_time_32s.svg">Most wonderful time 32s</a></li>
+    <li><a href="https://fossboss.github.io/?songs%2Fpower-pop-riff.svg">Power pop riff</a></li>
+    <li><a href="https://fossboss.github.io/?songs%2Frussian-dance.svg">Russian dance</a></li>
+    <li><a href="https://fossboss.github.io/?songs%2Fsurf-rock-riff.svg">Surf rock riff</a></li>
+  </ul>
+  <h2>Link syntax</h2>
+  <p>Load a song:<br><a href="https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg"><code>https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg</code></a></p>
+  <p>Load it and play it:<br><a href="https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&amp;play"><code>https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&amp;play</code></a></p>
+  <p>Set the loop length, 1 to 32 seconds:<br><a href="https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&amp;loop=16"><code>https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&amp;loop=16</code></a></p>
+  <p>Both together:<br><a href="https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&amp;play&amp;loop=16"><code>https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&amp;play&amp;loop=16</code></a></p>
+  <p>Long form, same result:<br><a href="https://fossboss.github.io/?song=songs/carol-of-the-bells.svg&amp;play&amp;loop=16"><code>https://fossboss.github.io/?song=songs/carol-of-the-bells.svg&amp;play&amp;loop=16</code></a></p>
+  <ul>
+    <li>Start with ? and put &amp; between options.</li>
+    <li>%2F is an encoded slash. A plain / works too.</li>
+    <li>Write a space in a file name as %20.</li>
+    <li>Browsers may block sound until you tap. If so, a &quot;Click to play&quot; button appears.</li>
+    <li>Without loop, the song uses the length saved in its file.</li>
+    <li>The song must be an .svg file on this site.</li>
+  </ul>
 </body>
 </html>

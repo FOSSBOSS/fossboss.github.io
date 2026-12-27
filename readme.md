@@ -1,13 +1,50 @@
-## Projects:
-* <a href="https://fossboss.github.io">Sketchy Score: a musical sketchy etch</a>
-* <a href="https://fossboss.github.io/model">3rd: A 3D workspace</a>
-* Matrix Text : a matrix based text editor
-* <a href="https://fossboss.github.io/i2s">img2stamps</a>
+# SketchyScore songs
 
-## web vesions of random projects.
+- [Carol of the bells](https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg)
+- [Deck the halls](https://fossboss.github.io/?songs%2Fdeck-the-halls.svg)
+- [Happy birthday](https://fossboss.github.io/?songs%2Fhappy_birthday.svg)
+- [Jingle bells runaway sleigh](https://fossboss.github.io/?songs%2Fjingle-bells-runaway-sleigh.svg)
+- [Jingle bells](https://fossboss.github.io/?songs%2Fjingle-bells.svg)
+- [Most wonderful time 32s](https://fossboss.github.io/?songs%2Fmost_wonderful_time_32s.svg)
+- [Power pop riff](https://fossboss.github.io/?songs%2Fpower-pop-riff.svg)
+- [Russian dance](https://fossboss.github.io/?songs%2Frussian-dance.svg)
+- [Surf rock riff](https://fossboss.github.io/?songs%2Fsurf-rock-riff.svg)
 
-- useful links for ones own edification:  
+## Link syntax
 
-https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API  
+Load a song:
 
+```
+https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg
+```
 
+Load it and play it:
+
+```
+https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&play
+```
+
+Set the loop length, 1 to 32 seconds:
+
+```
+https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&loop=16
+```
+
+Both together:
+
+```
+https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg&play&loop=16
+```
+
+Long form, same result:
+
+```
+https://fossboss.github.io/?song=songs/carol-of-the-bells.svg&play&loop=16
+```
+
+- Start with ? and put & between options.
+- %2F is an encoded slash. A plain / works too.
+- Write a space in a file name as %20.
+- Browsers may block sound until you tap. If so, a "Click to play" button appears.
+- Without loop, the song uses the length saved in its file.
+- The song must be an .svg file on this site.

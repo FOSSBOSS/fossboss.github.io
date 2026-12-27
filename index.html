@@ -10,7 +10,7 @@
   <meta property="og:type"  content="website">
   <meta property="og:image" content="https://fossboss.github.io/upic/preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>SketchyScore | Browser Edition</title>
+  <title>SketchyScore</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #151619; color: #eff0ee; font: 16px "DM Sans", system-ui, sans-serif; }
@@ -56,8 +56,8 @@
 <body>
 <main>
   <header>
-    <div class="brand"><span class="mark" aria-hidden="true">∿</span><h1>Sketchy<i>Score</i></h1></div>
-    <span class="clock" id="clock">0.0 / 8 s</span>
+    <div class="brand"><span class="mark" aria-hidden="true"><a href="https://github.com/fossboss/fossboss.github.io">∿</a></span><h2>Sketchy<i>Score</i></h2></div>
+    
   </header>
   <div class="bar">
     <div class="brushes" id="brushes" role="group" aria-label="Sound colors"></div>
@@ -74,16 +74,16 @@
   <div class="transport">
     <button class="play" id="play">▶ Play</button>
     <label class="control">Loop length
-      <input id="duration" type="range" min="1" max="32" step="1" value="8">
+      <input id="duration" type="range" min="1" max="60" step="1" value="8">
       <output id="length">8 s</output>
+      <span style="text-align: right;" class="clock" id="clock">0.0 / 8 s</span>
     </label>
   </div>
   <footer>
     <span id="keys">Click or Tab into the score. ↑ ↓ select pitch by semitone. Hold ← or → to draw at that pitch.</span>
     Left to right is time. Higher lines play higher pitches. Overlapping lines sound together.
-    <p>Browser edition · No hardware required · <a href="https://github.com/FOSSBOSS/UPIC">UPIC source</a></p>
     <p></p>
-    <p><a href="https://github.com/fossboss/fossboss.github.io"> This project source</a> </p>
+   
 
   </footer>
   <p id="error" role="alert"></p>

@@ -61,7 +61,9 @@ NOTES = [
 def make_readme(songs):
     def text(s):
         return re.sub(r'([\\`*_\[\]<>])', r'\\\1', s)
-    out = ['# SketchyScore songs', '']
+
+    out = [f'[← Back to SketchyScore]({SITE})', '']
+    out += ['# SketchyScore songs', '']
     out += [f'- [{text(title(s))}]({link(s)})' for s in songs]
     if songs:
         out += ['', '## Link syntax', '']

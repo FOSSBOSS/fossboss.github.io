@@ -1,3 +1,5 @@
+[← Back to SketchyScore](https://fossboss.github.io/)
+
 # SketchyScore songs
 
 - [Carol of the bells](https://fossboss.github.io/?songs%2Fcarol-of-the-bells.svg)

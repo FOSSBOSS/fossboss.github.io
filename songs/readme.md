@@ -12,6 +12,8 @@
 - [Power pop riff](https://fossboss.github.io/?songs%2Fpower-pop-riff.svg)
 - [Rickroll](https://fossboss.github.io/?songs%2Frickroll.svg)
 - [Russian dance](https://fossboss.github.io/?songs%2Frussian-dance.svg)
+- [Sayfalse los voltajr](https://fossboss.github.io/?songs%2FSayfalse_Los_Voltajr.svg)
+- [Simplyhaving a wonderfule christmastime](https://fossboss.github.io/?songs%2FSimplyHaving_a_wonderfule_ChristmasTime.svg)
 - [Surf rock riff](https://fossboss.github.io/?songs%2Fsurf-rock-riff.svg)
 
 ## Link syntax

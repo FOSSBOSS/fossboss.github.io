@@ -70,6 +70,7 @@
     .wave-row input[type=range] { accent-color: #cceca0; width: 100%; min-width: 0; height: 34px; margin: 0; }
     #waveColorRow { grid-template-columns: 78px 1fr auto; }
     #waveColor { width: 100%; height: 44px; padding: 4px; border: 1px solid #45464b; border-radius: 7px; background: #212327; cursor: pointer; }
+    #waveColor:disabled { opacity: .4; cursor: default; }
     .wave-note { margin: 2px 0 0; color: #b2b5bb; font-size: 13px; line-height: 1.4; }
     footer { padding: 8px 14px 24px; color: #aeb1b8; font-size: 14px; line-height: 1.6; }
     #error { color: #ffacac; margin: 0; }
@@ -159,6 +160,14 @@
           <label><input type="radio" autocomplete="off" name="packet" value="swell"><span>Swell</span></label>
         </fieldset>
         <label class="wave-row"><span>Packets</span><input id="wavePackets" type="range" min="1" max="16"><output id="wavePacketsOut"></output></label>
+        <fieldset class="seg" aria-label="Modulation">
+          <label><input type="radio" autocomplete="off" name="mod" value="none"><span>No wobble</span></label>
+          <label><input type="radio" autocomplete="off" name="mod" value="tremolo"><span>Tremolo</span></label>
+          <label><input type="radio" autocomplete="off" name="mod" value="vibrato"><span>Vibrato</span></label>
+          <label><input type="radio" autocomplete="off" name="mod" value="fm"><span>FM</span></label>
+        </fieldset>
+        <label class="wave-row" id="waveRateRow"><span>Rate</span><input id="waveRate" type="range"><output id="waveRateOut"></output></label>
+        <label class="wave-row" id="waveDepthRow"><span>Depth</span><input id="waveDepth" type="range"><output id="waveDepthOut"></output></label>
         <div class="wave-row" id="waveColorRow"><label for="waveColor">Color</label><input id="waveColor" type="color"><button id="waveRemove">Remove</button></div>
         <p class="wave-note">Every line in this color plays this wave.</p>
       </div>
@@ -184,13 +193,13 @@
   </div>
   <footer>
     Edit: drag a line to move it, or drag a square end to reshape it. While drawing, tap a line to select it, then drag it the same way. Tap an empty spot to let go.
-    + makes a new color with its own sound. Press that color again to change it.
+    Press a color to draw with it, and press it again to change its sound. + makes a new color.
     Left to right is time. Higher lines play higher pitches. Overlapping lines sound together.
     <span id="keys">Click or Tab into the score. ↑ ↓ select pitch by semitone. Hold ← or → to draw at that pitch. Delete removes the selected line. In Edit, Ctrl+Z undoes, Ctrl+X cuts, Ctrl+C copies and Ctrl+V pastes.</span>
   </footer>
 </main>
-<script defer src="score.js?v=4"></script>
-<script defer src="waves.js"></script>
-<script defer src="svg-io.js?v=2"></script>
+<script defer src="score.js?v=5"></script>
+<script defer src="waves.js?v=2"></script>
+<script defer src="svg-io.js?v=3"></script>
 </body>
 </html>

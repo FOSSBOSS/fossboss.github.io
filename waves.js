@@ -1,8 +1,9 @@
 'use strict';
 
-// Sounds you make yourself: each new color plays a wave as its tone.
-// A sound is {shape, duty, freq, amp, packet, packets}. freq multiplies the drawn
-// pitch, amp is volume from 0 to 1, and packets shape the loudness along a line.
+// Every color plays a wave as its tone: the built-in ones and those you make yourself.
+// A sound is {shape, duty, freq, amp, packet, packets, mod, rate, depth}. freq multiplies
+// the drawn pitch, amp is volume from 0 to 1, packets shape the loudness along a line,
+// and mod wobbles the loudness or the pitch, rate times a second.
 
 // One cycle of each shape, as [start, end, value] parts. Duty moves the split.
 const ramp = (a, b) => u => a + (b - a) * u;
@@ -22,6 +23,14 @@ const packetShapes = {
   swell: u => Math.sin(Math.PI * u) ** 2
 };
 const packetGain = ({packet, packets}, u) => packetShapes[packet](u >= 1 ? 1 : u * packets % 1);
+// Limits as [lowest, highest, slider step, usual]. Tremolo depth is a share of the
+// loudness; vibrato and FM depth are Hz up and down. FM is vibrato fast enough to hear as tone.
+const mods = {
+  none:    {rate: [.5, 20, .5, 5],    depth: [0, 1, .01, 0]},
+  tremolo: {rate: [.5, 20, .5, 5],    depth: [0, 1, .01, .7]},
+  vibrato: {rate: [.5, 20, .5, 5],    depth: [0, 50, .5, 4]},
+  fm:      {rate: [10, 500, 1, 110],  depth: [0, 1000, 5, 180]}
+};
 const waveParts = ({shape, duty}) => waveShapes[shape](duty).filter(([a, b]) => b > a);
 const maxDuty = shape => shape === 'saw' ? 1 : .95;
 
@@ -61,18 +70,21 @@ function toneTables(wave) {
 // Returns a function giving the next sample at a pitch, u of the way along the line.
 function waveVoice(sound, rate) {
   const tables = toneTables(sound), top = tables.length - 1;
-  let at = 0, loud = packetGain(sound, 0);
+  const {mod, depth} = sound, turn = 2 * Math.PI * sound.rate / rate;
+  const bend = mod === 'vibrato' || mod === 'fm' ? depth : 0, dip = mod === 'tremolo' ? depth / 2 : 0;
+  let at = 0, n = 0, loud = packetGain(sound, 0);
   const read = (table, i, part) => table[i] + (table[i + 1 & tableSize - 1] - table[i]) * part;
   return (hz, u) => {
-    hz *= sound.freq;
-    at = (at + hz / rate) % 1;
+    const wobble = bend || dip ? Math.sin(turn * n++) : 0;
+    hz = hz * sound.freq + bend * wobble;             // deep FM may run the wave backwards
+    at += hz / rate; at -= Math.floor(at);
     loud += (packetGain(sound, u) - loud) * .02;      // soften jumps between packets
-    const room = Math.log2(rate / 2 / hz);            // 2 ** room overtones fit
+    const room = Math.log2(rate / 2 / Math.abs(hz));            // 2 ** room overtones fit
     if (room <= 0) return 0;
     const level = Math.min(top, Math.floor(room)), blend = level === top ? 1 : room - level;
-    const x = at * tableSize, i = Math.floor(x), part = x - i;
+    const x = at * tableSize, i = Math.floor(x) & tableSize - 1, part = x - Math.floor(x);
     const tone = read(tables[level], i, part) * blend + read(tables[Math.max(0, level - 1)], i, part) * (1 - blend);
-    return tone * loud * sound.amp * Math.min(1, room * 8);
+    return tone * loud * sound.amp * (1 - dip + dip * wobble) * Math.min(1, room * 8);
   };
 }
 
@@ -88,7 +100,7 @@ function ownColor(color, mine) {
 function nameSounds() {
   const seen = {};
   for (const b of brushes) {
-    if (!b.sound) continue;
+    if (b.preset) continue;
     const n = seen[b.sound.shape] = (seen[b.sound.shape] || 0) + 1;
     b.name = b.sound.shape[0].toUpperCase() + b.sound.shape.slice(1) + (n > 1 ? ' ' + n : '');
   }
@@ -96,16 +108,28 @@ function nameSounds() {
 }
 function newSound() {
   const color = freshColors.find(c => !brushes.some(b => b.color === c)) || ownColor(freshColors[0]);
-  brushes.push({color, sound: {shape: 'square', duty: .5, freq: 1, amp: 1, packet: 'steady', packets: 1}});
+  brushes.push({color, sound: {shape: 'square', duty: .5, freq: 1, amp: 1, packet: 'steady', packets: 1, mod: 'none', rate: 5, depth: 0}});
   active = brushes.length - 1;
   nameSounds(); openWave();
 }
-// Undo and Paste may bring back a line whose color has since been removed.
-function inkOf(brush) {
+const sameSound = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isEdited = ({preset, sound}) => !preset || !sameSound(sound, preset.sound);
+// Undo and Paste may bring back a line whose color has since been removed, or a built-in
+// color whose sound was replaced by opening a score. Undo replaces every line, so it can put
+// the old sound back. Paste must leave the other lines alone, so it adds a color instead.
+function inkOf(brush, undoing) {
+  if (brush.preset && !brushes.includes(brush)) {
+    const i = brushes.findIndex(b => b.preset === brush.preset);
+    if (undoing) brushes[i] = brush;
+    if (undoing || sameSound(brush.sound, brushes[i].sound)) return i;
+    brush = {color: brush.color, sound: {...brush.sound}};
+  }
   if (!brushes.includes(brush)) { brush.color = ownColor(brush.color); brushes.push(brush); nameSounds(); }
   return brushes.indexOf(brush);
 }
 function removeSound() {
+  const {preset} = brushes[active];
+  if (preset) { change(preset.sound); return; }       // built-in colors stay, so reset them
   if (strokes.some(s => s.ink === active)) return;
   for (const s of strokes) if (s.ink > active) s.ink--;
   brushes.splice(active, 1);
@@ -117,29 +141,41 @@ function readSounds(text) {
   try { list = JSON.parse(text); } catch { return []; }
   if (!Array.isArray(list)) return [];
   const within = (n, lo, hi, usual) => Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : usual;
-  return list.slice(0, 32).filter(s => s && /^#[0-9a-f]{6}$/i.test(s.color) && Object.hasOwn(waveShapes, s.shape)).map(s => ({
-    color: s.color.toLowerCase(),
-    sound: {
+  return list.slice(0, 32).filter(s => s && /^#[0-9a-f]{6}$/i.test(s.color) && Object.hasOwn(waveShapes, s.shape)).map(s => {
+    const mod = Object.hasOwn(mods, s.mod) ? s.mod : 'none', {rate, depth} = mods[mod];
+    return {color: s.color.toLowerCase(), sound: {
       shape: s.shape,
       duty: within(s.duty, .05, maxDuty(s.shape), usualDuty[s.shape]),
       freq: within(s.freq, .25, 4, 1),
       amp: within(s.amp, 0, 1, 1),
       packet: Object.hasOwn(packetShapes, s.packet) ? s.packet : 'steady',
-      packets: Math.round(within(s.packets, 1, 16, 1))
-    }
-  }));
+      packets: Math.round(within(s.packets, 1, 16, 1)),
+      mod,
+      rate: within(s.rate, rate[0], rate[1], rate[3]),
+      depth: within(s.depth, depth[0], depth[1], depth[3])
+    }};
+  });
 }
 function addSounds(list) {
   for (const {color, sound} of list) {
     const i = brushes.findIndex(b => b.color === color), known = brushes[i]?.sound;
     if (i < 0) brushes.push({color, sound});
     // The score being opened wins. Undo still holds the old brush.
-    else if (known && JSON.stringify(known) !== JSON.stringify(sound)) brushes[i] = {color, sound};
+    else if (!sameSound(known, sound)) brushes[i] = {...brushes[i], sound};
   }
   nameSounds(); syncWave();
 }
-const writeSounds = () => JSON.stringify(brushes.flatMap(({color, sound}, i) =>
-  sound && strokes.some(s => s.ink === i) ? [{color, ...sound}] : []));
+// Scores leave out unedited built-in sounds. So a built-in color that a score uses but
+// does not describe means the original, whatever it has been changed to here.
+const writeSounds = () => JSON.stringify(brushes.flatMap((b, i) =>
+  isEdited(b) && strokes.some(s => s.ink === i) ? [{color: b.color, ...b.sound}] : []));
+function resetPresets(listed) {
+  brushes.forEach((b, i) => {
+    if (b.preset && isEdited(b) && strokes.some(s => s.ink === i) && !listed.some(s => s.color === b.color))
+      brushes[i] = freshPreset(b.preset);
+  });
+  syncWave();
+}
 
 // ---- Sound settings: a popover on the color being edited ----
 
@@ -161,14 +197,13 @@ function placeWave() {
   $('waveBody').style.maxHeight = Math.max(120, app.height - y - 10) + 'px';
 }
 function syncWave() {
-  const {name, color, sound} = brushes[active];
-  if (!sound) panel.hidden = true;
+  const {name, color, sound, preset} = brushes[active];
   [...$('brushes').children].forEach((b, i) => {
-    if (brushes[i].sound) b.setAttribute('aria-expanded', String(!panel.hidden && i === active));
+    b.setAttribute('aria-expanded', String(!panel.hidden && i === active));
   });
   if (panel.hidden) return;
   $('waveTitle').textContent = name + ' sound';
-  for (const part of ['shape', 'packet'])
+  for (const part of ['shape', 'packet', 'mod'])
     panel.querySelector(`[name=${part}][value=${sound[part]}]`).checked = true;
   const set = (id, value, text) => {
     $(id).value = value; $(id).setAttribute('aria-valuetext', text); $(id + 'Out').textContent = text;
@@ -178,9 +213,19 @@ function syncWave() {
   set('waveFreq', Math.log2(sound.freq) * 12, '× ' + sound.freq.toFixed(2));
   set('waveAmp', sound.amp * 100, Math.round(sound.amp * 100) + '%');
   set('wavePackets', sound.packets, String(sound.packets));
+  for (const part of ['rate', 'depth']) {
+    const id = part === 'rate' ? 'waveRate' : 'waveDepth', value = sound[part];
+    [$(id).min, $(id).max, $(id).step] = mods[sound.mod][part];
+    set(id, value, part === 'depth' && sound.mod === 'tremolo' ? Math.round(value * 100) + '%' : Number(value.toFixed(1)) + ' Hz');
+    $(id + 'Row').hidden = sound.mod === 'none';
+  }
   $('waveColor').value = color;
-  $('waveRemove').disabled = strokes.some(s => s.ink === active);
-  $('waveRemove').title = $('waveRemove').disabled ? 'Delete the lines in this color first' : '';
+  $('waveColor').disabled = Boolean(preset);
+  $('waveColor').title = preset ? 'Built-in colors stay the same, so songs can find them' : '';
+  const used = !preset && strokes.some(s => s.ink === active);
+  $('waveRemove').textContent = preset ? 'Reset' : 'Remove';
+  $('waveRemove').disabled = used || !isEdited(brushes[active]);
+  $('waveRemove').title = used ? 'Delete the lines in this color first' : preset ? 'Go back to the original sound' : '';
   placeWave(); drawPreview();
 }
 // The real wave is far too fast to show, so draw a few cycles across all its packets.
@@ -193,10 +238,17 @@ function drawPreview() {
   previewPen.moveTo(0, mid); previewPen.lineTo(pw, mid); previewPen.stroke();
   previewPen.strokeStyle = color; previewPen.lineWidth = 2; previewPen.lineJoin = 'round';
   previewPen.beginPath();
-  const steps = Math.ceil(12 * Math.max(1, 2 * sound.packets / cycles));
+  // Likewise show only a few wobbles. Pitch wobble squeezes and stretches the cycles.
+  const {rate, depth} = mods[sound.mod], share = sound.depth / depth[1];
+  const wobbles = 1 + Math.round(7 * (sound.rate - rate[0]) / (rate[1] - rate[0])), turn = 2 * Math.PI * wobbles;
+  const dip = sound.mod === 'tremolo' ? share / 2 : 0, bend = sound.mod === 'vibrato' || sound.mod === 'fm' ? .9 * Math.sqrt(share) : 0;
+  const steps = Math.ceil(12 * Math.max(1, 2 * Math.max(sound.packets, wobbles) / cycles));
   for (let c = 0; c < cycles; c++) for (const [a, b, value] of parts) for (let i = 0; i <= steps; i++) {
-    const u = (c + a + (b - a) * i / steps) / cycles;
-    if (u <= 1) previewPen.lineTo(3 + (pw - 6) * u, mid - (mid - 5) * sound.amp * value(i / steps) * packetGain(sound, u));
+    let u = (c + a + (b - a) * i / steps) / cycles;
+    if (u > 1) continue;
+    u += bend * Math.sin(turn * u) / turn;
+    const loud = sound.amp * packetGain(sound, u) * (1 - dip + dip * Math.sin(turn * u));
+    previewPen.lineTo(3 + (pw - 6) * u, mid - (mid - 5) * loud * value(i / steps));
   }
   previewPen.stroke();
 }
@@ -213,7 +265,10 @@ $('waveDuty').oninput = e => change({duty: e.target.value / 100});
 $('waveFreq').oninput = e => change({freq: 2 ** (e.target.value / 12)});
 $('waveAmp').oninput = e => change({amp: e.target.value / 100});
 $('wavePackets').oninput = e => change({packets: Number(e.target.value)});
+$('waveRate').oninput = e => change({rate: Number(e.target.value)});
+$('waveDepth').oninput = e => change({depth: Number(e.target.value)});
 panel.addEventListener('change', e => {
+  if (e.target.name === 'mod') change({mod: e.target.value, rate: mods[e.target.value].rate[3], depth: mods[e.target.value].depth[3]});
   if (e.target.name === 'shape') change({shape: e.target.value, duty: usualDuty[e.target.value]});
   if (e.target.name === 'packet') change({packet: e.target.value});
 });
@@ -231,12 +286,12 @@ document.addEventListener('keydown', e => {
   closeWave();
 }, true);
 
-// Press a color made here to use it, and press it again for its settings.
+// Press a color to use it, and press it again for its settings.
 let activeBefore = active;
 $('brushes').addEventListener('click', () => { activeBefore = active; }, true);
 $('brushes').addEventListener('click', e => {
   if (!e.target.closest('button')) return;
-  if (active === activeBefore && panel.hidden && brushes[active].sound) openWave();
+  if (active === activeBefore && panel.hidden) openWave();
   else if (active === activeBefore) closeWave();
   else syncWave();
 });

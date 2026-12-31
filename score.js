@@ -3,12 +3,16 @@
 // Browser-only SketchyScore. No Python bridge, PyVISA or USB.
 const $ = id => document.getElementById(id);
 const canvas = $('score'), pen = canvas.getContext('2d');
-const brushes = [
-  {name: 'Pure', color: '#f2f0e7'},
-  {name: 'Tremolo', color: '#68b6ff'},
-  {name: 'Vibrato', color: '#9ce7a5'},
-  {name: 'Bright FM', color: '#c29afa'}
+// The built-in colors. Their sounds can be edited, but scores rely on their colors.
+const plainSine = {shape: 'sine', duty: .5, freq: 1, amp: 1, packet: 'steady', packets: 1};
+const presets = [
+  {name: 'Pure', color: '#f2f0e7', sound: {...plainSine, mod: 'none', rate: 5, depth: 0}},
+  {name: 'Tremolo', color: '#68b6ff', sound: {...plainSine, mod: 'tremolo', rate: 5, depth: .7}},
+  {name: 'Vibrato', color: '#9ce7a5', sound: {...plainSine, mod: 'vibrato', rate: 5, depth: 4}},
+  {name: 'Bright FM', color: '#c29afa', sound: {...plainSine, mod: 'fm', rate: 110, depth: 180}}
 ];
+const freshPreset = preset => ({name: preset.name, color: preset.color, preset, sound: {...preset.sound}});
+const brushes = presets.map(freshPreset);
 const MaxFRQ = 10000;
 const octaves = -8;
 let active = 0, strokes = [], drawing = null, pointer = null;
@@ -232,24 +236,20 @@ canvas.onkeyup = e => { if (e.key === heldArrow) finishArrow(); };
 // Synthesize a looping PCM buffer entirely in the visitor's browser.
 function makeBuffer() {
   const rate = 24000, buf = audio.createBuffer(1, rate * seconds, rate);
-  const out = buf.getChannelData(0), tau = 2 * Math.PI;
+  const out = buf.getChannelData(0);
   function voice(points, ink) {
     if (points.length > 1 && points[0][0] > points.at(-1)[0]) points = points.slice().reverse();
     const first = Math.min(out.length - 1, Math.round(points[0][0] * out.length));
     const end = Math.min(out.length, Math.max(first + 960, Math.round(points.at(-1)[0] * out.length)));
-    const wave = brushes[ink].sound && waveVoice(brushes[ink].sound, rate);
-    let j = 0, angle = 0;
+    const wave = waveVoice(brushes[ink].sound, rate);
+    let j = 0;
     for (let k = first; k < end; k++) {
       const x = k / out.length;
       while (j + 1 < points.length && points[j + 1][0] <= x) j++;
       const [x0, y0] = points[j], [x1, y1] = points[j + 1] || points[j];
       const hz = freq(y0 + (y1 - y0) * (x1 > x0 ? clamp((x - x0) / (x1 - x0)) : 0));
       const envelope = Math.min(1, (k - first) / 120, (end - k) / 180);
-      if (wave) { out[k] += .20 * envelope * wave(hz, (k - first) / (end - first)); continue; }
-      const t = (k - first) / rate, slow = Math.sin(tau * 5 * t);
-      const fm = ink === 2 ? 4 * slow : ink === 3 ? 180 * Math.sin(tau * 110 * t) : 0;
-      angle += tau * (hz + fm) / rate;
-      out[k] += .20 * envelope * Math.sin(angle) * (ink === 1 ? .65 + .35 * slow : 1);
+      out[k] += .20 * envelope * wave(hz, (k - first) / (end - first));
     }
   }
   for (const s of strokes) {
@@ -304,7 +304,7 @@ function letGo() { finishArrow(); pointer = null; drawing = null; selectedStroke
 $('undo').onclick = () => {
   letGo();
   const {lines, chosen, length} = past.pop();
-  strokes = lines.map(({brush, points}) => ({ink: inkOf(brush), points}));
+  strokes = lines.map(({brush, points}) => ({ink: inkOf(brush, true), points}));
   selectedStroke = strokes[chosen] ?? null;
   if (length) { seconds = length; $('duration').value = length; $('length').value = length + ' s'; }
   updateSound(); render();
@@ -324,7 +324,7 @@ function pasteLine() {
   const points = clip.points.map(([x, y]) => [x + dx, y + dy]);
   remember();
   selectedStroke = {ink: inkOf(clip.brush), points}; strokes.push(selectedStroke);
-  clip = {brush: clip.brush, points};
+  clip = {brush: brushes[selectedStroke.ink], points};
   updateSound(); render(); syncWave();
 }
 // Edit shortcuts. Cmd does the same on a Mac.

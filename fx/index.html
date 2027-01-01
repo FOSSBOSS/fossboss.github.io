@@ -1,103 +1,200 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport"     content="width=device-width, initial-scale=1">
-  <meta name="description"  content="SketchyScore: draw sounds and play them in your browser.">
-  <meta property="og:title" content="SketchyScore">
-  <meta property="og:description" content="Draw music. Play your drawings. A free, open-source, UPIC-inspired graphical synthesizer.">
-  <meta property="og:url"   content="https://fossboss.github.io/upic/">
-  <meta property="og:type"  content="website">
-  <meta property="og:image" content="https://fossboss.github.io/upic/preview.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>SketchyScore | Browser Edition</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #151619; color: #eff0ee; font: 16px "DM Sans", system-ui, sans-serif; }
-    main { max-width: 1280px; margin: auto; padding: clamp(16px, 4vw, 56px); }
-    header, .bar, .brushes, .transport, .control { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    header { justify-content: space-between; margin-bottom: 26px; }
-    h1 { font: 500 clamp(32px, 5vw, 60px) Georgia, serif; letter-spacing: -.055em; margin: 0; }
-    h1 i { color: #d3f58b; font-weight: 400; }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .mark { font: 36px Georgia; color: #cff28a; }
-    .bar { justify-content: space-between; border-top: 1px solid #393b40; padding: 16px 0; }
-    .brushes { gap: 6px; }
-    button { font: inherit; color: inherit; background: #212327; border: 1px solid #45464b; border-radius: 7px; padding: 9px 13px; cursor: pointer; }
-    button:hover { background: #303238; }
-    button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid #d3f58b; outline-offset: 3px; }
-    button:disabled { opacity: .4; cursor: default; }
-    .brush { display: flex; align-items: center; gap: 7px; }
-    .brush b { height: 10px; width: 10px; background: var(--ink); border-radius: 50%; }
-    .brush[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
-    .editor { position: relative; border: 1px solid #41434a; border-radius: 10px; overflow: hidden; background: #1d1f24; }
-    canvas { width: 100%; height: clamp(300px, 52vh, 640px); display: block; touch-action: none; cursor: crosshair; }
-    .hint { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); color: #b2b5bb; pointer-events: none; text-align: center; background: #1d1f24; padding: 8px 14px; border-radius: 6px; }
-    .transport { margin-top: 18px; gap: 22px; }
-    .play { background: #d3f58b; color: #171d10; border-color: #d3f58b; font-weight: 650; min-width: 100px; }
-    .play:hover { background: #e4ffb2; }
-    .control { gap: 10px; }
-    .control output { font: 14px monospace; min-width: 4ch; }
-    input { accent-color: #cceca0; width: clamp(90px, 16vw, 210px); }
-    select { font: inherit; background: #212327; color: inherit; border: 1px solid #45464b; padding: 8px; border-radius: 6px; }
-    .clock { font: 15px monospace; color: #cad1c5; }
-    footer { margin-top: 18px; color: #aeb1b8; font-size: 14px; line-height: 1.6; }
-    a { color: #d3f58b; }
-    #error { color: #ffacac; }
-    @media (max-width: 560px) { .brush { padding: 9px; } .transport { gap: 12px; } .bar { gap: 10px; } .hint { width: 70%; } }
-  
-    .editor { display:flex; align-items:stretch; }
-    .scorewrap { position:relative; flex:1; min-width:0; }
-    .fxpanel { display:flex; gap:8px; padding:12px 8px; background:#17191e; border-left:1px solid #41434a; }
-    .fxcol { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; width:58px; font-size:12px; }
-    .fxcol input { writing-mode:vertical-lr; direction:rtl; width:24px; height:clamp(130px,30vh,300px); margin:0; cursor:pointer; }
-    .fxcol output { font:12px monospace; }
-    @media(max-width:600px) { .editor { flex-direction:column; } .fxpanel { border-left:0; border-top:1px solid #41434a; justify-content:center; } .fxcol input { height:100px; } }
-  </style>
-</head>
-<body>
-<main>
-  <header>
-    <div class="brand"><span class="mark" aria-hidden="true">∿</span><h1>Sketchy<i>Score</i></h1></div>
-    <span class="clock" id="clock">0.0 / 8 s</span>
-  </header>
-  <div class="bar">
-    <div class="brushes" id="brushes" role="group" aria-label="Sound colors"></div>
-    <div><button id="undo" disabled>Undo</button> <button id="clear" disabled>Clear</button></div>
-  </div>
-  <div class="bar"><div class="control">
-    <label for="tool">Drawing tool</label><select id="tool"><option value="freehand">Freehand</option><option value="line">Line</option><option value="select">Select / Edit</option></select>
-    <button id="delete" disabled>Delete selected</button><button id="exportSVG">Export SVG</button><button id="importSVG">Import SVG</button><input id="svgFile" type="file" accept=".svg,image/svg+xml" hidden>
-  </div></div>
-  <div class="editor">
-    <div class="scorewrap">
-    <canvas id="score" tabindex="0" aria-describedby="keys" aria-label="Pitch and time score"></canvas>
-    <span class="hint" id="hint">Draw a line to make a sound</span>
-    </div>
-    <aside class="fxpanel" aria-label="Sound effects">
-      <label class="fxcol">Reverb<input id="fxReverb" type="range" min="0" max="100" value="0" aria-label="Reverb"><output id="fxReverbValue">0%</output></label>
-      <label class="fxcol">Distortion<input id="fxDistortion" type="range" min="0" max="100" value="0" aria-label="Distortion"><output id="fxDistortionValue">0%</output></label>
-      <label class="fxcol">Sub<input id="fxSub" type="range" min="0" max="100" value="0" aria-label="Sub"><output id="fxSubValue">0%</output></label>
-    </aside>
-  </div>
-  <div class="transport">
-    <button class="play" id="play">▶ Play</button>
-    <label class="control">Loop length
-      <input id="duration" type="range" min="1" max="32" step="1" value="8">
-      <output id="length">8 s</output>
-    </label>
-  </div>
-  <footer>
-    <span id="keys">Click or Tab into the score. ↑ ↓ select pitch by semitone. Hold ← or → to draw at that pitch.</span>
-    Left to right is time. Higher lines play higher pitches. Overlapping lines sound together.
-    <p>Browser edition · No hardware required · <a href="https://github.com/FOSSBOSS/UPIC">UPIC source</a></p>
-    <p></p>
-    <p><a href="https://github.com/fossboss/fossboss.github.io"> This project source</a> </p>
-
-  </footer>
-  <p id="error" role="alert"></p>
-</main>
-<script defer src="score.js"></script>
-<script defer src="svg-io.js"></script>
-</body>
-</html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIDI to SVG - SketchyScore</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#eef3fa;font:16px/1.5 system-ui,sans-serif}main,header{width:min(100% - 32px,1020px);margin:auto}header,.bar,.row,.buttons{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid #303b49}header strong{font-size:19px}a{color:#75e0c5;text-decoration:none}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.055em;margin:32px 0 0}h1 span{color:#75e0c5}p,small,label,summary{color:#afbdd0}p{margin:4px 0 22px}button,input{font:inherit;color:inherit;border:1px solid #435167;background:#202b3b;padding:10px 15px;border-radius:9px;max-width:100%}button,summary{cursor:pointer}button{font-size:14px;font-weight:650;min-height:44px}button:hover{border-color:#75e0c5}button.primary{background:#75e0c5;color:#0a2826;border-color:transparent}button:disabled{opacity:.42;cursor:default}#drop{text-align:center;background:#17222d;border:2px dashed #466477;border-radius:16px;padding:28px 12px}#drop.over{border-color:#75e0c5;background:#183932}.buttons{justify-content:center}#drop p{margin:8px 0 17px}details{padding:16px 0;border-bottom:1px solid #303b49}summary{font-weight:600}.opts{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin:18px 0}label{font-size:14px}input:not([type=checkbox]){display:block;width:156px;margin-top:6px}input[type=checkbox]{accent-color:#75e0c5;width:18px;height:18px;vertical-align:middle}.bar{padding:24px 0 14px}h2{font-size:20px;margin:0}.row{padding:14px;background:#1b2431;border-radius:12px;margin-bottom:9px}.info{flex:1;min-width:145px;overflow-wrap:anywhere}small{display:block}.err{color:#ffad9f}canvas{width:142px;height:62px;background:#10151d;border-radius:6px}footer{margin:26px 0 56px;font-size:14px;color:#97a9bf}#status{font-size:14px;color:#75e0c5;margin-bottom:10px}#empty{text-align:center;padding:22px}dialog{background:#17222d;color:white;border:1px solid #435167;border-radius:12px;width:min(94%,950px)}dialog::backdrop{background:#050914cc}dialog canvas{width:100%;height:auto}dialog strong{overflow-wrap:anywhere}button svg{vertical-align:middle}@media(max-width:620px){.row .info{flex-basis:100%}.row canvas{flex:1;min-width:60px;width:60px}.row{gap:7px}button{padding:9px 11px}header{font-size:14px}}
+</style>
+<header><strong><svg width="34" height="22" viewBox="0 0 34 22" style="vertical-align:middle"><path stroke="#75e0c5" stroke-width="4" d="M0 17h11M8 10h13M19 3h14"/><path stroke="#ff879c" stroke-width="4" d="M17 17h11"/></svg> SketchyScore</strong><a href="https://fossboss.github.io/" target="_blank" rel="noopener">Open editor ↗</a></header>
+<main><h1>MIDI <span>→</span> SVG</h1><p>Turn MIDI files into editable SketchyScore scores. All processing stays in your browser.</p>
+<section id="drop"><svg width="56" height="36" viewBox="0 0 56 36" fill="none" stroke="#75e0c5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24v8h40v-8M28 24V3m-9 9 9-9 9 9"/></svg>
+<h2>Drop MIDI files here</h2><p>Choose one or more .mid or .midi files, or select a whole folder.</p>
+<div class="buttons"><button class="primary" id="pick">Choose files</button><button id="folder">Choose folder</button></div>
+<input hidden multiple type="file" id="files" accept=".mid,.midi"><input hidden multiple type="file" id="dir" webkitdirectory></section>
+<details><summary>Conversion settings</summary><form id="settings"><div class="opts">
+<label>Start (seconds)<input type="number" min="0" step="any" id="start" value="0" required></label>
+<label>Length (seconds)<input type="number" min="0.05" max="600" step="any" id="duration" placeholder="Full remainder"></label>
+<label>Channels (1–16)<input id="channels" placeholder="All, e.g. 1,2,4"></label>
+<label><input type="checkbox" id="drums" checked> Include drums</label>
+<button>Apply to all</button></div><small>Length sets the exact loop time, including silence. Settings apply to every file when you click Apply to all.</small></form></details>
+<div class="bar"><h2>Conversion queue</h2><div class="buttons"><button id="clear" disabled>Clear</button><button class="primary" id="zip" disabled>Download ZIP</button></div></div>
+<div role="status" id="status"></div><div id="list"></div><p id="empty">Your converted scores will appear here.</p>
+<footer>Supports Standard MIDI type 0 and 1 with beat-based timing. Tempo changes and sustain are preserved. Instruments and channel 10 drums use approximate synth presets. Velocity, pitch bends and other expression controls are omitted.</footer>
+<dialog id="preview"><div class="bar"><strong id="title"></strong><button id="close">Close</button></div><canvas width="1600" height="960"></canvas></dialog></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function parse(buffer){
+ const d=new DataView(buffer);let i=0,limit=d.byteLength;
+ function check(ok){if(!ok)throw Error('Invalid or truncated MIDI file')}
+ function read(n){check(i+n<=limit);let x=0;while(n--)x=x*256+d.getUint8(i++);return x}
+ function skip(n){check(i+n<=limit);i+=n}
+ function variable(){let v=0;for(let j=0;j<4;j++){let b=read(1);v=v*128+(b&127);if(b<128)return v}check(false)}
+ check(read(4)===0x4d546864);const size=read(4);check(size>=6);
+ const type=read(2),count=read(2),ppq=read(2);
+ if(type>1||ppq>32767||!ppq)throw Error('Requires MIDI type 0 or 1 with ticks per beat');
+ skip(size-6);const events=[];let last=0;
+ for(let tr=0;tr<count;tr++){
+  check(read(4)===0x4d54726b);let length=read(4);limit=i+length;check(limit<=d.byteLength);
+  let tick=0,running=0;
+  while(i<limit){
+   tick+=variable();let s=read(1);
+   if(s<128){check(running);s=running;i--}
+   running=s<240?s:0;
+   if(s===255){
+    const kind=read(1),n=variable();
+    if(kind===81&&n===3){let tempo=read(3);check(tempo);events.push({tick,tempo})}
+    else skip(n);
+    if(kind===47)break;
+   }else if(s===240||s===247)skip(variable());
+   else{
+    check(s<240);const op=s>>4,c=s&15,k=read(1),v=op===12||op===13?0:read(1);
+    check(k<128&&v<128);if([8,9,11,12].includes(op))events.push({tick,op,c,k,v});
+   }
+  }
+  last=Math.max(last,tick);i=limit;limit=d.byteLength;
+ }
+ events.sort((a,b)=>a.tick-b.tick);
+ let time=0,prev=0,us=500000;
+ function advance(t){time+=(t-prev)*us/(ppq*1e6);prev=t}
+ const notes=[],state=Array.from({length:16},()=>({program:0,down:new Map(),held:[],pedal:false}));
+ for(const e of events){
+  advance(e.tick);if(e.tempo){us=e.tempo;continue}
+  const {op,c,k,v}=e,s=state[c];
+  if(op===12)s.program=k;
+  if(op===9&&v){
+   const n={t:time,c,k,p:s.program};notes.push(n);
+   if(!s.down.has(k))s.down.set(k,[]);s.down.get(k).push(n);
+  }else if(op===8||op===9){
+   const n=s.down.get(k)?.shift();if(n){if(s.pedal)s.held.push(n);else n.end=time}
+  }else if(op===11){
+   if(k===120||k===123){for(const q of s.down.values())for(const n of q)s.held.push(n);s.down.clear()}
+   if(k===64||k===121)s.pedal=k===64&&v>=64;
+   if(!s.pedal||k===120){for(const n of s.held)n.end=time;s.held=[]}
+  }
+ }
+ advance(last);return {notes,time}
+}
+function convert({notes,time},{start,length,channels,drums}){
+ const duration=length||time-start,lines=[],sounds=new Map();
+ if(duration>600)throw Error('Longer than the 10 minutes SketchyScore can open. Set a Length in Conversion settings.');
+ // SketchyScore's pitch scale is fixed. Notes outside it move by octaves, so they stay in tune.
+ const low=39.0625,high=10000;let moved=0;
+ const colors=['#ff6f91','#4dd6c1','#ffd166','#9e83ed','#ff8a5c','#d98cff','#e8e04a','#62afff'];
+ for(const {t,c,k,p,end=time} of notes){
+  if((channels.length&&!channels.includes(c+1))||(!drums&&c===9))continue;
+  const family=p>>3;
+  let shape='triangle sine sine triangle triangle sine triangle square pulse sine pulse triangle sine triangle square sine'.split(' ')[family];
+  let packet=[0,1,3,13,14].includes(family)?'fadeout':'steady',f=440*2**((k-69)/12),g=f,hit=0;
+  if(c===9){
+   packet='fadeout';
+   [shape,f,g,hit]=[35,36].includes(k)?['sine',145,48,.14]:[38,40].includes(k)?['square',320,150,.085]:['pulse',4200,1700,.045];
+  }
+  const a=Math.max(t,start),b=Math.min(hit?Math.min(t+hit,time):end,start+duration);if(b<=a)continue;
+  if(hit)[f,g]=[a,b].map(x=>f*(g/f)**((x-t)/hit));
+  if(!hit&&(f<low||f>high)){while(f<low)f*=2;while(f>high)f/=2;g=f;moved++}
+  const key=shape+packet;
+  if(!sounds.has(key))sounds.set(key,{color:colors[sounds.size],shape,duty:shape==='pulse'?.25:.5,freq:1,amp:{pulse:.14,square:.12,triangle:.35,sine:.42}[shape],packet,packets:1});
+  lines.push([a,b,f,g,sounds.get(key).color]);
+ }
+ if(!lines.length)throw Error('No notes in the selected range or channels');
+ const presets=JSON.stringify([...sounds.values()]).replaceAll('"','&quot;');
+ const parts=[`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" data-sketchyscore="1" data-duration="${+duration.toFixed(9)}" data-min-hz="${low}" data-max-hz="${high}" data-sounds="${presets}">\n`];
+ const x=t=>1000*(t-start)/duration,y=h=>600*Math.log(high/h)/Math.log(high/low);
+ for(let i=0;i<lines.length;i++){
+  const [a,b,f,g,color]=lines[i],pts=[x(a),y(f),x(b),y(g)];
+  lines[i]=[...pts,color];
+  const [u,v,w,z]=pts.map(n=>n.toFixed(8));
+  parts.push(`<polyline points="${u},${v} ${w},${z}" stroke="${color}" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>\n`);
+ }
+ parts.push('</svg>');return {lines,duration,moved,blob:new Blob([parts.join('')],{type:'image/svg+xml'})}
+}
+// ZIP store mode, UTF-8 names and CRC-32. No network dependencies.
+const table=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=(i>>>1)^((i&1)?0xedb88320:0);return i});
+async function archive(items){
+ const u=n=>[n&255,n>>>8&255],l=n=>[...u(n),...u(n>>>16)],data=[],dir=[];
+ let offset=0,size=0;
+ for(const item of items){
+  const name=new TextEncoder().encode(item.name),blob=item.result.blob;
+  let crc=-1;for(const b of new Uint8Array(await blob.arrayBuffer()))crc=table[(crc^b)&255]^(crc>>>8);
+  const common=[...u(20),...u(2048),0,0,0,0,33,0,...l(~crc),...l(blob.size),...l(blob.size),...u(name.length),0,0];
+  data.push(new Uint8Array([80,75,3,4,...common]),name,blob);
+  dir.push(new Uint8Array([80,75,1,2,20,0,...common,...Array(10).fill(0),...l(offset)]),name);
+  offset+=30+name.length+blob.size;size+=46+name.length;
+  if(offset+size>=4294967295||items.length>=65535)throw Error('ZIP too large. Use smaller batches.');
+ }
+ return new Blob([...data,...dir,new Uint8Array([80,75,5,6,0,0,0,0,...u(items.length),...u(items.length),...l(size),...l(offset),0,0])],{type:'application/zip'})
+}
+function save(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function draw(canvas,lines){
+ const ctx=canvas.getContext('2d');ctx.setTransform(canvas.width/1000,0,0,canvas.height/600,0,0);ctx.clearRect(0,0,1000,600);
+ ctx.lineCap='round';ctx.lineWidth=canvas.width<500?7:3;
+ for(const [a,b,c,d,color] of lines){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+}
+let items=[],busy=false,options={start:0,length:0,channels:[],drums:true};
+const good=()=>items.filter(i=>i.result);
+function update(message){
+ const n=good().length;
+ $('status').textContent=message||(items.length?n+' of '+items.length+' ready'+(items.length>n?' · '+(items.length-n)+' skipped':''):'');
+ $('empty').hidden=!!items.length;
+ $('zip').disabled=busy||!n;$('clear').disabled=busy||!items.length;
+ for(const el of document.querySelectorAll('#pick,#folder,#settings button,.remove'))el.disabled=busy;
+}
+function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
+function render(item){
+ const {row,result:r,name,file,error}=item;
+ row.replaceChildren();const info=document.createElement('div'),title=document.createElement('strong'),desc=document.createElement('small');
+ info.className='info';title.textContent=r?name:file.name;
+ desc.textContent=r?r.duration.toFixed(2)+' s · '+r.lines.length.toLocaleString()+' strokes'+(r.moved?' · '+r.moved.toLocaleString()+' out-of-range notes moved by octaves':''):error;
+ if(!r)desc.className='err';info.append(title,desc);row.append(info);
+ if(r){
+  const c=document.createElement('canvas');c.width=300;c.height=150;draw(c,r.lines);
+  row.append(c,button('Preview',()=>{$('title').textContent=name;draw($('preview').querySelector('canvas'),r.lines);$('preview').showModal()}),button('Save SVG',()=>save(r.blob,name)));
+ }
+ const remove=button('×',()=>{items=items.filter(x=>x!==item);row.remove();update()});
+ remove.className='remove';remove.setAttribute('aria-label','Remove '+file.name);remove.disabled=busy;row.append(remove)
+}
+async function processBatch(batch){
+ busy=true;let j=0;
+ for(const item of batch){
+  update('Converting '+(++j)+' of '+batch.length+' · '+item.file.name);
+  await new Promise(resolve=>setTimeout(resolve,0));
+  item.result=null;
+  try{item.result=convert(parse(await item.file.arrayBuffer()),options)}catch(e){item.error=e.message}
+  render(item)
+ }
+ busy=false;update()
+}
+function add(files){
+ if(busy)return;
+ const names=new Set(items.map(i=>i.name.toLowerCase())),batch=[];
+ for(const file of files){
+  if(!/\.midi?$/i.test(file.name))continue;
+  const base=file.name.replace(/\.midi?$/i,'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').trim()||'score';
+  let name=base+'.svg',j=2;while(names.has(name.toLowerCase()))name=base+'-'+(j++)+'.svg';
+  names.add(name.toLowerCase());const row=document.createElement('div');row.className='row';$('list').append(row);batch.push({file,name,row})
+ }
+ if(!batch.length)return update('Choose .mid or .midi files.');
+ items=items.concat(batch);processBatch(batch)
+}
+$('pick').onclick=()=>$('files').click();$('folder').onclick=()=>$('dir').click();
+for(const id of ['files','dir'])$(id).onchange=e=>{add([...e.target.files]);e.target.value=''};
+window.ondragover=e=>{e.preventDefault();if(!busy)$('drop').classList.add('over')};
+window.ondragleave=()=>$('drop').classList.remove('over');
+window.ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');add(e.dataTransfer.files)};
+$('settings').onsubmit=e=>{
+ e.preventDefault();if(busy)return;
+ const channels=$('channels').value.trim().split(/[,\s]+/).filter(Boolean).map(Number);
+ if(channels.some(c=>!Number.isInteger(c)||c<1||c>16))return update('Enter channel numbers from 1 to 16.');
+ options={start:+$('start').value,length:+$('duration').value,channels,drums:$('drums').checked};
+ if(items.length)processBatch(items);else update('Settings applied to future files.')
+};
+$('clear').onclick=()=>{items=[];$('list').replaceChildren();update()};
+$('close').onclick=()=>$('preview').close();
+$('zip').onclick=async()=>{
+ busy=true;update('Building ZIP…');let message;
+ try{save(await archive(good()),'SketchyScore-SVGs.zip')}catch(e){message=e.message}
+ finally{busy=false;update(message)}
+};
+</script></html>

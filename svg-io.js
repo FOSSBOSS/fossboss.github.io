@@ -80,7 +80,7 @@ function importSVG(text){
   finishArrow();if(pointer!==null)finish({pointerId:pointer});
   if(strokes.length||past.length)remember(seconds);
   const sounds=readSounds(root.getAttribute('data-sounds'));addSounds(sounds);
-  const phaseBefore=phase();selectedStroke=null;drawing=null;
+  selectedStroke=null;drawing=null;
   // An editor may change the stroke while leaving legacy data-ink untouched.
   strokes=imported.map(({color,points})=>({ink:nearestBrush(color),points}));
   resetPresets(sounds);
@@ -92,7 +92,7 @@ function importSVG(text){
   }
   const duration=Number(root.getAttribute('data-duration'));
   if(Number.isInteger(duration)&&duration>=1&&duration<=32){seconds=duration;$('duration').value=duration;$('length').value=duration+' s';}
-  if(source)start(phaseBefore);render();
+  updateSound();render();
 }
 $('exportSVG').onclick=exportSVG;
 $('importSVG').onclick=()=>$('svgFile').click();

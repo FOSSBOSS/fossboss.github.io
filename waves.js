@@ -67,25 +67,55 @@ function toneTables(wave) {
   tableCache.set(key, tables);
   return tables;
 }
-// Returns a function giving the next sample at a pitch, u of the way along the line.
-function waveVoice(sound, rate) {
-  const tables = toneTables(sound), top = tables.length - 1;
-  const {mod, depth} = sound, turn = 2 * Math.PI * sound.rate / rate;
+// Add one line to the samples in out, or take it out again when sign is -1. This runs
+// millions of times for a long song, so it steps values along instead of working them out.
+function addLine(out, points, sound, rate, sign) {
+  if (points.length > 1 && points[0][0] > points.at(-1)[0]) points = points.slice().reverse();
+  const size = out.length, first = Math.min(size - 1, Math.round(points[0][0] * size));
+  const end = Math.min(size, Math.max(first + 960, Math.round(points.at(-1)[0] * size)));
+  const tables = toneTables(sound), top = tables.length - 1, mask = tableSize - 1;
+  const {mod, depth} = sound, turn = 2 * Math.PI * sound.rate / rate, turnSin = Math.sin(turn), turnCos = Math.cos(turn);
   const bend = mod === 'vibrato' || mod === 'fm' ? depth : 0, dip = mod === 'tremolo' ? depth / 2 : 0;
-  let at = 0, n = 0, loud = packetGain(sound, 0);
-  const read = (table, i, part) => table[i] + (table[i + 1 & tableSize - 1] - table[i]) * part;
-  return (hz, u) => {
-    const wobble = bend || dip ? Math.sin(turn * n++) : 0;
-    hz = hz * sound.freq + bend * wobble;             // deep FM may run the wave backwards
-    at += hz / rate; at -= Math.floor(at);
-    loud += (packetGain(sound, u) - loud) * .02;      // soften jumps between packets
-    const room = Math.log2(rate / 2 / Math.abs(hz));            // 2 ** room overtones fit
-    if (room <= 0) return 0;
-    const level = Math.min(top, Math.floor(room)), blend = level === top ? 1 : room - level;
-    const x = at * tableSize, i = Math.floor(x) & tableSize - 1, part = x - Math.floor(x);
-    const tone = read(tables[level], i, part) * blend + read(tables[Math.max(0, level - 1)], i, part) * (1 - blend);
-    return tone * loud * sound.amp * (1 - dip + dip * wobble) * Math.min(1, room * 8);
-  };
+  const steady = sound.packet === 'steady', gain = .20 * sign * sound.amp;
+  // A sine has no overtones to thin out, so unless it nears the limit it needs one table.
+  const highest = freq(points.reduce((y, p) => Math.min(y, p[1]), 1)) * sound.freq + bend;
+  const simple = sound.shape === 'sine' && sound.duty === .5 && highest < rate * .45;
+  let at = 0, wobble = 0, wobbleCos = 1, loud = packetGain(sound, 0), low = tables[0], high = low, blend = 1, fade = 1;
+  for (let j = 0, k = first; k < end; j++) {
+    const [x, y] = points[j], next = points[j + 1];
+    let stop = next ? Math.min(end, Math.ceil(next[0] * size)) : end, slope = 0;
+    if (stop <= k) continue;
+    // Rounding can put the first sample just before the line. Hold the pitch until it starts.
+    if (k / size < x) { stop = k + 1; j--; }
+    else if (next) slope = (next[1] - y) / (next[0] - x);
+    const step = octaves * slope / size, glide = 2 ** step;
+    let note = freq(y + slope * (k / size - x)) * sound.freq;
+    let noteRoom = Math.log2(rate / 2 / note);
+    for (; k < stop; k++) {
+      const hz = note + bend * wobble;                  // deep FM may run the wave backwards
+      at += hz / rate; at -= Math.floor(at);
+      if (!steady) loud += (packetGain(sound, (k - first) / (end - first)) - loud) * .02;  // soften jumps between packets
+      if (!simple) {
+        const room = bend ? Math.log2(rate / 2 / Math.abs(hz)) : noteRoom;  // 2 ** room overtones fit
+        const level = Math.max(0, Math.min(top, Math.floor(room)));
+        high = tables[level]; low = tables[Math.max(0, level - 1)];
+        blend = level === top ? 1 : room - level;
+        fade = Math.max(0, Math.min(1, room * 8));
+      }
+      if (fade) {
+        const spot = at * tableSize, i = spot & mask, i2 = i + 1 & mask, part = spot - Math.floor(spot);
+        let tone = high[i] + (high[i2] - high[i]) * part;
+        if (blend !== 1) tone = tone * blend + (low[i] + (low[i2] - low[i]) * part) * (1 - blend);
+        const envelope = Math.min(1, (k - first) / 120, (end - k) / 180);
+        out[k] += tone * gain * loud * envelope * fade * (1 - dip + dip * wobble);
+      }
+      if (bend || dip) {
+        const was = wobble;
+        wobble = was * turnCos + wobbleCos * turnSin; wobbleCos = wobbleCos * turnCos - was * turnSin;
+      }
+      note *= glide; noteRoom -= step;
+    }
+  }
 }
 
 // ---- Colors ----

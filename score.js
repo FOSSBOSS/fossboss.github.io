@@ -52,7 +52,9 @@ function showBrushes() {
 showBrushes();
 
 function phase() {
-  return source ? ((audio.currentTime - origin) % seconds + seconds) % seconds / seconds : 0;
+  if (!source) return 0;
+  const length = source.buffer.duration;  // the loop being heard, which may trail the slider
+  return ((audio.currentTime - origin) % length + length) % length / length;
 }
 function render() {
   if (!w || !h) return;
@@ -233,37 +235,58 @@ canvas.onkeydown = e => {
 };
 canvas.onkeyup = e => { if (e.key === heldArrow) finishArrow(); };
 
-// Synthesize a looping PCM buffer entirely in the visitor's browser.
+// The sound is made in the visitor's browser. mix is every line added together, and
+// mixed holds the lines in it with their sounds. A change to the score then only has to
+// take out the old line and add the new one, however long the song is.
+const rate = 24000;
+let mix = new Float64Array(0), mixed = new Map(), todo = null, stale = false, mixTimer = null;
+function planMix() {
+  const sounds = brushes.map(b => JSON.stringify(b.sound)), length = rate * seconds;
+  // A line still being drawn keeps changing, so note its points as they are now.
+  const wanted = new Map(strokes.map(s => [s === drawing || s === keyStroke ? s.points.slice() : s.points, sounds[s.ink]]));
+  let drop = [...mixed].filter(([points, sound]) => wanted.get(points) !== sound);
+  if (mix.length !== length || drop.length > mixed.size / 2) { mix = new Float64Array(length); mixed = new Map(); drop = []; }
+  const add = [...wanted].filter(([points, sound]) => mixed.get(points) !== sound);
+  todo = [...drop.map(line => [...line, -1]), ...add.map(line => [...line, 1])].reverse();
+}
+function mixFor(ms) {
+  const stop = performance.now() + ms;
+  while (todo.length && performance.now() < stop) {
+    const [points, sound, sign] = todo.pop();
+    addStroke(points, JSON.parse(sound), sign);
+    if (sign > 0) mixed.set(points, sound); else mixed.delete(points);
+  }
+}
+// A line that turns back in time sounds as several, each going one way.
+function addStroke(points, sound, sign) {
+  let start = 0, dir = 0;
+  for (let j = 1; j < points.length; j++) {
+    const way = Math.sign(points[j][0] - points[j - 1][0]);
+    if (way && dir && way !== dir) { addLine(mix, points.slice(start, j), sound, rate, sign); start = j - 1; }
+    if (way) dir = way;
+  }
+  addLine(mix, points.slice(start), sound, rate, sign);
+}
+// Call after every change. Small changes are heard at once. Big ones are worked on in
+// short turns, so the page stays quick and the old sound plays until the new is ready.
+// This also runs while stopped, so that Play can start right away.
+function updateSound() { stale = true; if (mixTimer === null) work(); }
+function work() {
+  mixTimer = null;
+  if (!todo) { stale = false; planMix(); }
+  mixFor(16);
+  if (!todo.length) { todo = null; if (source) start(phase()); }
+  if (todo || stale) mixTimer = setTimeout(work);
+}
+function finishMix() {
+  clearTimeout(mixTimer); mixTimer = null; stale = false;
+  planMix(); mixFor(Infinity); todo = null;
+}
 function makeBuffer() {
-  const rate = 24000, buf = audio.createBuffer(1, rate * seconds, rate);
-  const out = buf.getChannelData(0);
-  function voice(points, ink) {
-    if (points.length > 1 && points[0][0] > points.at(-1)[0]) points = points.slice().reverse();
-    const first = Math.min(out.length - 1, Math.round(points[0][0] * out.length));
-    const end = Math.min(out.length, Math.max(first + 960, Math.round(points.at(-1)[0] * out.length)));
-    const wave = waveVoice(brushes[ink].sound, rate);
-    let j = 0;
-    for (let k = first; k < end; k++) {
-      const x = k / out.length;
-      while (j + 1 < points.length && points[j + 1][0] <= x) j++;
-      const [x0, y0] = points[j], [x1, y1] = points[j + 1] || points[j];
-      const hz = freq(y0 + (y1 - y0) * (x1 > x0 ? clamp((x - x0) / (x1 - x0)) : 0));
-      const envelope = Math.min(1, (k - first) / 120, (end - k) / 180);
-      out[k] += .20 * envelope * wave(hz, (k - first) / (end - first));
-    }
-  }
-  for (const s of strokes) {
-    let start = 0, dir = 0;
-    for (let j = 1; j < s.points.length; j++) {
-      const sign = Math.sign(s.points[j][0] - s.points[j - 1][0]);
-      if (sign && dir && sign !== dir) { voice(s.points.slice(start, j), s.ink); start = j - 1; }
-      if (sign) dir = sign;
-    }
-    voice(s.points.slice(start), s.ink);
-  }
+  const buf = audio.createBuffer(1, mix.length, rate), out = buf.getChannelData(0);
   let peak = 1;
-  for (const n of out) peak = Math.max(peak, Math.abs(n));
-  if (peak > 1) for (let i = 0; i < out.length; i++) out[i] /= peak;
+  for (let i = 0; i < mix.length; i++) peak = Math.max(peak, Math.abs(mix[i]));
+  for (let i = 0; i < mix.length; i++) out[i] = mix[i] / peak;
   return buf;
 }
 function start(p = 0) {
@@ -272,9 +295,8 @@ function start(p = 0) {
   source = audio.createBufferSource(); source.buffer = buf; source.loop = true;
   source.connect(audio.destination);
   const now = audio.currentTime;
-  origin = now - p * seconds; source.start(now, p * seconds);
+  origin = now - p * buf.duration; source.start(now, p * buf.duration);
 }
-function updateSound() { if (source) start(phase()); }
 function animate() { render(); if (source) requestAnimationFrame(animate); }
 $('play').onclick = async () => {
   $('error').textContent = '';
@@ -283,14 +305,13 @@ $('play').onclick = async () => {
   }
   try {
     audio ??= new AudioContext(); await audio.resume(); if (source) return;
-    start(); $('play').textContent = '■ Stop'; animate();
+    finishMix(); start(); $('play').textContent = '■ Stop'; animate();
   } catch (e) { $('error').textContent = 'Audio could not start. ' + e.message; }
 };
 $('duration').oninput = e => {
-  const p = phase(); seconds = Number(e.target.value);
+  seconds = Number(e.target.value);
   $('length').value = seconds + ' s';
-  if (source) start(p);
-  render();
+  updateSound(); render();
 };
 
 // Call before every change to the lines. A finished line's points are replaced,
